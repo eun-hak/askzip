@@ -114,7 +114,8 @@ export default function EitcCalculator() {
             className="h-11 px-3 rounded-lg border border-site-border bg-site-white text-primary text-[15px] focus:outline-none focus:border-accent"
           />
           <span className="text-muted text-[12px] leading-[1.7]">
-            입력한 금액 {assetsNum.toLocaleString()}만원. 3월·9월 반기 신청은 그 전해 6월 1일
+            입력한 금액 {assetsNum.toLocaleString()}만원. 집과 승용차는 시가표준액, 주택 전세금은 실제
+            보증금과 기준시가의 55% 중 적은 금액으로 넣으세요. 3월·9월 반기 신청은 그 전해 6월 1일
             재산으로 먼저 심사합니다.
           </span>
         </label>
