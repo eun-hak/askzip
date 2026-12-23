@@ -23,7 +23,7 @@ export const familyRelationCertificate: Article = {
     { label: '발급 기관', value: '대법원 전자가족관계등록시스템' },
     { label: '사이트', value: 'efamily.scourt.go.kr' },
     { label: '소요 시간', value: '약 3~5분 (온라인)' },
-    { label: '수수료', value: '무료' },
+    { label: '수수료', value: '온라인 무료, 창구 1,000원, 무인발급기 500원' },
   ],
   content: [
     {

@@ -101,23 +101,30 @@ export default function DocumentFinder() {
       {/* 결과 */}
       {situation && (
         <div className="flex flex-col gap-4">
-          <div className="flex items-baseline justify-between">
-            <p className="text-primary text-[16px] font-semibold">
-              필요 서류 {docRefs.length}종
+          <div className="flex items-baseline justify-between gap-3">
+            <div>
+              <p className="text-primary text-[16px] font-semibold">
+                필요 서류 {docRefs.length}종
+                {onlineCount > 0 && (
+                  <span className="text-muted text-[13px] font-normal">
+                    {' '}
+                    — {onlineCount}종은 온라인·앱 경로 있음
+                  </span>
+                )}
+              </p>
               {onlineCount > 0 && (
-                <span className="text-muted text-[13px] font-normal">
-                  {' '}
-                  — 그중 {onlineCount}종은 온라인·앱 발급 가능
-                </span>
+                <p className="text-muted text-[13px] mt-1">
+                  용도에 따라 방문만 되는 서류는 아래 안내에서 확인하세요.
+                </p>
               )}
-            </p>
+            </div>
             <button
               type="button"
               onClick={() => {
                 setSituationId(null);
                 setOptionId(null);
               }}
-              className="flex items-center gap-1 text-muted text-[13px] hover:text-primary"
+              className="flex shrink-0 items-center gap-1 whitespace-nowrap text-muted text-[13px] hover:text-primary"
             >
               <RotateCcw size={13} /> 다시 선택
             </button>

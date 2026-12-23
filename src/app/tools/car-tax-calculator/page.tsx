@@ -5,7 +5,7 @@ import CarTaxCalculator from './CarTaxCalculator';
 import { todayInSeoul } from '@/lib/calculators';
 
 export const metadata: Metadata = {
-  title: '자동차세 연납 계산기 (2026년·2027년)',
+  title: '자동차세 연납 계산기 (2027년 신청 기준)',
   description:
     '배기량과 처음 등록한 시기, 연납 신청 시기를 고르면 자동차세 연세액과 연납 공제액, 실제 납부액을 계산합니다. 상·하반기 차령 경감(최대 50%)과 지방교육세까지 반영합니다.',
   alternates: { canonical: '/tools/car-tax-calculator' },
@@ -38,6 +38,7 @@ export default function CarTaxCalculatorPage() {
               '차령: 연식이 아니라 처음 등록한 날로 계산. 만든 해와 등록한 해가 다르면 만든 해 12월 31일이 기준 (지방세법 시행령 제122조)',
               '차령 경감: 3년째부터 5%p씩, 12년째부터 50%. 상반기분과 하반기분에 따로 적용 (비영업용 승용)',
               '연납 공제: 1월은 연세액 × 5% × 334/365, 3월은 연세액 × 5% × 275/365. 6월은 하반기분 세액의 5%, 9월은 2.5% (지방세법 제128조)',
+              '지방교육세를 뺀 연세액이 10만원 이하인 차(전기·수소차, 1,000cc 이하 경차 등)는 6월에 1년치가 한꺼번에 부과될 수 있음. 이때는 9월에 따로 낼 금액이 없음 (지방세법 제128조)',
               '공제에 쓰는 5%는 지방세법 시행령으로 바뀔 수 있어 1월 위택스 공지 확인 필요',
             ].map((t, i) => (
               <li key={i} className="text-muted text-[12px] leading-[1.7]">

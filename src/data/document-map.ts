@@ -102,7 +102,7 @@ export const documents: DocumentInfo[] = [
         type: 'counter',
         name: '주민센터 창구',
         fee: '1통 400원',
-        note: '신분증 필요, 옵션 선택을 창구에서 상담 가능. 세대가 다른 사람의 등본은 위임장, 맡긴 사람(사본 가능)과 대리인의 신분증 지참 — 세대주의 배우자·직계혈족은 위임장 없이 가능(이혼한 부모와 따로 사는 자녀는 그 부모의 초본만 가능)',
+        note: '신분증 필요, 옵션 선택을 창구에서 상담 가능. 세대가 다른 사람의 등본은 위임장, 맡긴 사람(사본 가능)과 대리인의 신분증 지참 — 세대주의 배우자·직계혈족, 세대주 배우자의 직계혈족(장인·장모, 시부모 등), 세대주 직계혈족의 배우자(며느리·사위 등)는 위임장 없이 가능(이혼한 부모와 따로 사는 자녀는 그 부모의 초본만 가능)',
         basedOn: ['sibling-document-issuance'],
       },
     ],
@@ -130,7 +130,7 @@ export const documents: DocumentInfo[] = [
         type: 'counter',
         name: '주민센터 창구',
         fee: '1통 400원',
-        note: '세대가 다른 사람의 초본은 위임장과 신분증을 갖춰 방문 — 배우자·직계혈족은 위임장 없이 가능',
+        note: '세대가 다른 사람의 초본은 위임장과 신분증을 갖춰 방문 — 배우자·직계혈족, 세대주 배우자의 직계혈족(장인·장모, 시부모 등), 세대주 직계혈족의 배우자(며느리·사위 등)는 위임장 없이 가능',
       },
     ],
     validityNote: null,
@@ -210,7 +210,7 @@ export const documents: DocumentInfo[] = [
       },
     ],
     validityNote:
-      '유효기간 언급 없음 — 발급 후에도 근저당이 새로 설정될 수 있어 계약 당일과 잔금(입주) 당일에 각각 최신본을 다시 확인하는 것이 실무 요령',
+      '발급한 뒤에도 근저당이 새로 설정될 수 있음 — 계약 당일과 잔금(입주) 당일에 각각 최신본을 다시 확인',
     optionNote:
       '말소사항 포함(과거 이력)/유효사항만, 주민등록번호 공개 범위를 선택 — 전세 계약 전 확인이라면 말소사항 포함본 권장. 단독주택은 건물·토지 등기가 별개라 둘 다 확인. 은행 등 제출처가 정해져 있으면 요구 형식을 먼저 확인',
   },
@@ -272,6 +272,12 @@ export const documents: DocumentInfo[] = [
         note: '본인인증 후 출력·팩스 전송·전자증명서 발급',
       },
       {
+        type: 'online',
+        name: '정부24 (gov.kr)',
+        fee: '무료',
+        note: '"건강보험 자격득실 확인서"를 검색해 본인인증 후 발급. 온라인 대리 신청은 안 됨',
+      },
+      {
         type: 'app',
         name: '건강보험25시 앱',
         fee: '무료',
@@ -321,7 +327,7 @@ export const documents: DocumentInfo[] = [
         type: 'phone',
         name: '공단 고객센터 전화',
         fee: null,
-        note: '1577-1000 셀프발급 — 3개월·6개월·1년·이전 연도 전체 중 선택',
+        note: '1577-1000 셀프발급으로 신청해 팩스로 수령 — 3개월·6개월·1년·이전 연도 전체 중 선택',
       },
       {
         type: 'online',
@@ -376,7 +382,7 @@ export const documents: DocumentInfo[] = [
     ],
     validityNote: null,
     optionNote:
-      '제출처가 지정한 귀속 연도·용도를 그대로 선택(잘못 고르면 반려). 신고·확정 전 소득은 조회되지 않음 — 연초~5월 종소세 신고 전에는 직전 연도가 안 잡히는 것이 정상. 무소득 증빙은 "사실증명(신고사실 없음)"으로. 청년 정책용 "소득확인증명서"는 별도 서류이니 명칭 확인',
+      '제출처가 지정한 귀속 연도·용도를 그대로 선택(잘못 고르면 반려). 직전 연도 소득은 연말정산만 한 근로소득이면 다음 해 5월부터, 종합소득세 신고분이면 다음 해 7월부터 발급. 무소득 증빙은 "사실증명(신고사실 없음)"으로 하되 직전 연도 것은 다음 해 7월부터 나옴 — 그 전에는 한 해 앞의 증명으로 되는지 제출처에 확인. 청년 정책용 "소득확인증명서"는 별도 서류이니 명칭 확인',
   },
   {
     slug: 'local-tax-certificate',
@@ -500,13 +506,13 @@ export const documents: DocumentInfo[] = [
       {
         type: 'online',
         name: '4대사회보험 정보연계센터 (4insure.or.kr)',
-        fee: '무료',
+        fee: null,
         note: '지금 가입된 국민연금·건강보험·고용·산재보험을 한 장에 정리. 인터넷 발급은 확인용, 다른 기관 제출용은 공단 지사에 신청',
       },
     ],
     validityNote: null,
     optionNote:
-      '지금 가입된 내역만 표시 — 지난 직장 이력은 나오지 않으므로 보험별로 각 공단에서 조회. 지난 직장의 취득일·상실일이 필요하면 건강보험 자격득실확인서. 제출처가 다른 서류명을 지정했다면 그 명칭의 서류를 발급해야 함',
+      '인터넷 발급본은 확인용이라, 다른 기관에 낼 제출용은 국민연금공단·국민건강보험공단·근로복지공단 지사 창구에서 신청. 지금 가입된 내역만 표시 — 지난 직장 이력은 나오지 않으므로 보험별로 각 공단에서 조회. 지난 직장의 취득일·상실일이 필요하면 건강보험 자격득실확인서. 제출처가 다른 서류명을 지정했다면 그 명칭의 서류를 발급해야 함',
   },
 ];
 
@@ -710,7 +716,7 @@ export const situations: Situation[] = [
     ],
     notes: [
       {
-        text: '계약 체결일부터 30일 이내 임대차 신고 — 임대차계약서를 첨부해 신고해야 확정일자가 자동 부여됨(계약서 없이 신고하면 확정일자를 따로 신청해야 함). 보증금 보호는 확정일자만으로 부족하고 주택 인도 + 전입신고까지 갖춰야 우선변제권 성립',
+        text: '보증금 6천만 원 초과 또는 월세 30만 원 초과 계약은 체결일부터 30일 이내 임대차 신고(경기도를 뺀 도의 군 지역은 대상이 아님) — 임대차계약서를 첨부해 신고해야 확정일자가 자동 부여됨(계약서 없이 신고하면 확정일자를 따로 신청해야 함). 보증금 보호는 확정일자만으로 부족하고 주택 인도 + 전입신고까지 갖춰야 우선변제권 성립',
         basedOn: ['lease-report-fixed-date'],
       },
     ],
@@ -718,17 +724,17 @@ export const situations: Situation[] = [
   {
     id: 'subsidy-application',
     label: '지원금·복지 신청',
-    description: '청년월세지원 등 정부 지원 사업의 소득·가구 증빙 서류',
+    description: '지원금·복지 사업에 내는 소득·가구 증빙 서류',
     documents: [
       {
         slug: 'resident-registration-copy',
-        note: '각종 지원금 신청의 기본 제출 서류 — 계약서 주소·등본 주소 일치 여부가 심사 포인트인 사업도 있음',
-        basedOn: ['resident-registration-copy', 'youth-rent-support'],
+        note: '지원금 신청 때 요구받을 수 있는 서류 — 공고에 적힌 표시 항목(일반·상세, 주민등록번호 뒷자리 등)에 맞춰 발급',
+        basedOn: ['resident-registration-copy'],
       },
       {
         slug: 'family-relation-certificate',
-        note: '가구 구성 확인용 — 청년월세지원 등에서 등본과 함께 요구',
-        basedOn: ['youth-rent-support', 'family-relation-certificate'],
+        note: '가구 구성 확인용 — 공고에 적힌 종류(일반·상세)로 발급',
+        basedOn: ['family-relation-certificate'],
       },
       {
         slug: 'income-amount-certificate',
@@ -742,7 +748,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'health-insurance-eligibility-certificate',
-        note: '가구원의 직장/지역 가입 구분이 자격 판정 기준이 되는 사업이 있음 — 피부양자 기간 포함 발급',
+        note: '본인이나 가구원의 가입 형태를 확인하려고 요구하기도 함 — 공고에 적힌 서류 이름과 같은지 확인',
         basedOn: ['health-insurance-eligibility-certificate'],
       },
       {
@@ -754,12 +760,6 @@ export const situations: Situation[] = [
         slug: 'four-major-insurance-history',
         note: '지금 4대보험에 가입돼 있는지 확인',
         basedOn: ['four-major-insurance-history'],
-      },
-    ],
-    notes: [
-      {
-        text: '청년월세지원은 임대차계약서 사본·월세 이체 증빙·통장 사본도 함께 요구 — 계약서 주소·주민등록상 주소·실거주지가 모두 일치해야 함',
-        basedOn: ['youth-rent-support'],
       },
     ],
   },
@@ -805,7 +805,7 @@ export const situations: Situation[] = [
     documents: [
       {
         slug: 'seal-certificate',
-        note: '자동차 매도용 인감증명서는 온라인 발급 불가 — 주민센터 방문 발급. 용도 구분이 있는 서류라 매도용을 정확히 지정',
+        note: '매매일 때 파는 사람이 내는 서류 — 매수자 인적사항이 적힌 자동차 매도용이어야 하고 온라인 불가, 주민센터 방문 발급. 본인서명사실확인서로 대신할 수 있음. 매매업자 없이 직접 거래했고 파는 사람이 등록관청에 가서 양도 사실을 확인하면 내지 않아도 됨',
         basedOn: ['seal-certificate'],
       },
       {

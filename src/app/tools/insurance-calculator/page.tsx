@@ -8,7 +8,7 @@ import InsuranceCalculator from './InsuranceCalculator';
 export const metadata: Metadata = {
   title: '4대보험 계산기 (2026년·2027년 요율)',
   description:
-    '월급을 입력하면 국민연금·건강보험·장기요양·고용보험 근로자 부담분을 계산합니다. 2026년 요율과 2027년 요율(국민연금 10%, 장기요양 13.90%)을 골라 비교할 수 있습니다.',
+    '월급을 입력하면 국민연금·건강보험·장기요양·고용보험 근로자 부담분을 계산합니다. 2026년 요율과 2027년 요율(국민연금 근로자 부담 5%, 장기요양 13.90%)을 골라 비교할 수 있습니다.',
   alternates: { canonical: '/tools/insurance-calculator' },
 };
 
@@ -36,9 +36,10 @@ export default function InsuranceCalculatorPage() {
         <div className="flex flex-col gap-2">
           <h1 className="text-primary text-[24px] font-bold">4대보험 계산기</h1>
           <p className="text-secondary text-[14px] leading-[1.8]">
-            세전 월급을 입력하면 매달 급여에서 공제되는 4대보험 근로자 부담분을 계산합니다. 국민연금
-            보험료율이 2026년 9.5%, 2027년 10%로 해마다 0.5%p씩 올라 2033년 13%가 되므로, 같은
-            월급이어도 1월부터 공제액이 달라집니다. 어느 때 월급인지 고른 뒤 계산하세요.
+            세전 월급을 입력하면 매달 급여에서 공제되는 4대보험 근로자 부담분을 계산합니다. 회사
+            몫까지 더한 국민연금 보험료율이 2026년 9.5%, 2027년 10%로 해마다 0.5%p씩 올라 2033년
+            13%가 되므로, 같은 월급이어도 1월부터 공제액이 달라집니다. 어느 때 월급인지 고른 뒤
+            계산하세요.
           </p>
         </div>
 

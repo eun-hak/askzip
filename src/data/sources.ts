@@ -11,6 +11,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   // ── 민원서류 발급 ──────────────────────────────────────────────
   'health-insurance-eligibility-certificate': [
     { label: '국민건강보험 자격득실확인서 발급 안내 (nhis.or.kr)', url: 'https://www.nhis.or.kr/nhis/minwon/minwonServiceBoard.do?mode=view&articleNo=10945783' },
+    { label: '정부24 건강보험 자격득실 확인서 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=PG4CADM0107' },
   ],
   'resident-registration-copy': [
     { label: '정부24 주민등록표 등본(초본) 발급 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000015' },
@@ -63,6 +64,8 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '찾기쉬운 생활법령정보 — 직장가입자 자격 상실 (easylaw.go.kr)', url: 'https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=1063&csmfldClsfSeq=13&itrfldNo=2&itritmNo=1&itrrlNo=2' },
     { label: '국민연금공단 사업장 가입자 신고 안내 (nps.or.kr)', url: 'https://www.nps.or.kr' },
     { label: '고용·산재보험 토탈서비스 자격 이력 조회 (total.comwel.or.kr)', url: 'https://total.comwel.or.kr' },
+    { label: '국가법령정보센터 국민건강보험법 (law.go.kr)', url: 'https://www.law.go.kr/법령/국민건강보험법' },
+    { label: '국가법령정보센터 고용보험법 (law.go.kr)', url: 'https://www.law.go.kr/법령/고용보험법' },
   ],
   'foreigner-family-registration-proof': [
     { label: '정부24 외국인 등의 세대별 주민등록표 기록 등 신청 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?HighCtgCD=A01010&CappBizCD=17410000015' },
@@ -74,11 +77,12 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'overseas-korean-authentication': [
     { label: '재외동포청 재외동포인증센터 안내 (oka.go.kr)', url: 'https://www.oka.go.kr' },
+    { label: '주바레인 대사관 재외국민 인증서 이용처 안내 (mofa.go.kr)', url: 'https://www.mofa.go.kr/bh-ko/brd/m_10947/view.do?seq=1346864' },
     { label: '재외국민 365민원포털 공동인증서 발급 안내 (g4k.go.kr)', url: 'https://www.g4k.go.kr/cms/cntnts/guide01/guide01.html' },
   ],
   'digital-wallet-rejected': [
     { label: '정부 전자문서지갑 전자증명서 안내 (dpaper.kr)', url: 'https://dpaper.kr' },
-    { label: '국가법령정보센터 전자문서 및 전자거래 기본법 (law.go.kr)', url: 'https://www.law.go.kr' },
+    { label: '국가법령정보센터 전자문서 및 전자거래 기본법 (law.go.kr)', url: 'https://www.law.go.kr/법령/전자문서및전자거래기본법' },
     { label: '전자가족관계등록시스템 전자문서지갑 이용안내 (efamily.scourt.go.kr)', url: 'https://efamily.scourt.go.kr/pt/PtEcertIssGuidePW.do' },
   ],
 
@@ -86,6 +90,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   'car-tax-annual-prepay': [
     { label: '위택스 자동차세 연납 신청 (wetax.go.kr)', url: 'https://www.wetax.go.kr' },
     { label: '서울시 자동차세 연세액 신고납부 안내 (seoul.go.kr)', url: 'https://mediahub.seoul.go.kr/archives/2016810' },
+    { label: '국가법령정보센터 지방세법 제128조 (law.go.kr)', url: 'https://www.law.go.kr/법령/지방세법/제128조' },
     { label: '국가법령정보센터 지방세법 시행령 제125조 (law.go.kr)', url: 'https://www.law.go.kr/법령/지방세법시행령/제125조' },
   ],
   'property-tax-payment': [
@@ -93,6 +98,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'income-amount-certificate': [
     { label: '국세청 홈택스 소득금액증명 발급 (hometax.go.kr)', url: 'https://www.hometax.go.kr' },
+    { label: '국세청 국세 증명 종류별 발급기간 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/taxpayer_advocate/na/ntt/selectNttInfo.do?nttSn=1302741' },
   ],
   'year-end-tax-settlement': [
     { label: '국세청 홈택스 연말정산 간소화 (hometax.go.kr)', url: 'https://www.hometax.go.kr' },
@@ -101,19 +107,22 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'acquisition-tax': [
     { label: '위택스 취득세 신고·납부 (wetax.go.kr)', url: 'https://www.wetax.go.kr' },
+    { label: '국민콜110 취득세 지분 전자신고 문답 (110.go.kr)', url: 'https://www.110.go.kr/data/counselView.do?num=A01_720906' },
   ],
   'local-tax-certificate': [
-    { label: '위택스 지방세 납세증명 발급 (wetax.go.kr)', url: 'https://www.wetax.go.kr' },
+    { label: '위택스 지방세 세목별 과세증명서 발급 (wetax.go.kr)', url: 'https://www.wetax.go.kr' },
   ],
   'tax-payment-certificate-delay': [
     { label: '홈택스 납세증명서 발급 (hometax.go.kr)', url: 'https://www.hometax.go.kr' },
     { label: '위택스 납세증명서 발급 (wetax.go.kr)', url: 'https://www.wetax.go.kr' },
-    { label: '국가법령정보센터 국세징수법 시행령 (law.go.kr)', url: 'https://www.law.go.kr' },
+    { label: '국가법령정보센터 국세징수법 시행령 제96조 (law.go.kr)', url: 'https://www.law.go.kr/법령/국세징수법시행령/제96조' },
   ],
   'income-certificate-not-available': [
     { label: '정부24 소득금액증명 발급 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12100000021' },
     { label: '국세청 종합소득세 신고 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2225&cntntsId=7665' },
     { label: '정부24 사실증명 발급 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12100000352' },
+    { label: '국세청 국세 증명 종류별 발급기간 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/taxpayer_advocate/na/ntt/selectNttInfo.do?nttSn=1302741' },
+    { label: '국가법령정보센터 소득세법 (law.go.kr)', url: 'https://www.law.go.kr/법령/소득세법' },
   ],
 
   // ── 생활지원금 ──────────────────────────────────────────────────
@@ -122,15 +131,18 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '국세청 근로·자녀장려금 신청자격 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2452&cntntsId=7783' },
     { label: '국세청 장려금 심사 및 지급 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2453&cntntsId=7784' },
     { label: '국가법령정보센터 조세특례제한법 (law.go.kr)', url: 'https://www.law.go.kr/법령/조세특례제한법' },
+    { label: '국가법령정보센터 소득세법 (law.go.kr)', url: 'https://www.law.go.kr/법령/소득세법' },
   ],
   'child-tax-credit': [
     { label: '국세청 홈택스 자녀장려금 신청 (hometax.go.kr)', url: 'https://www.hometax.go.kr' },
     { label: '국세청 근로·자녀장려금 신청자격 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2452&cntntsId=7783' },
+    { label: '국세청 장려금 심사 및 지급 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2453&cntntsId=7784' },
     { label: '국가법령정보센터 조세특례제한법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/조세특례제한법시행령' },
   ],
   'unemployment-benefit': [
     { label: '고용24 실업급여 신청 (work24.go.kr)', url: 'https://www.work24.go.kr' },
     { label: '국가법령정보센터 고용보험법 (law.go.kr)', url: 'https://www.law.go.kr/법령/고용보험법' },
+    { label: '국가법령정보센터 고용보험법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/고용보험법시행령' },
     { label: '고용노동부 고용보험법 시행령 개정안 입법예고 (moel.go.kr)', url: 'https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20260900700' },
     { label: '고용노동부 실업급여 제도개편 안내 (moel.go.kr)', url: 'https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20260900838' },
   ],
@@ -138,7 +150,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '복지로 기초연금 신청 (bokjiro.go.kr)', url: 'https://www.bokjiro.go.kr' },
     { label: '국민연금공단 기초연금 안내 (nps.or.kr)', url: 'https://www.nps.or.kr' },
     { label: '국가법령정보센터 기초연금법 (law.go.kr)', url: 'https://www.law.go.kr/법령/기초연금법' },
-    { label: '보건복지부 2027년 기초연금 개편방안 발표 (kdi.re.kr)', url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=286102' },
+    { label: '보건복지부 2027년 예산안 발표 — 붙임 2 기초연금 개편방안 (kdi.re.kr)', url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=286102' },
     { label: '보건복지부 기초연금 온라인 신청 개선 안내 (kdi.re.kr)', url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=288747' },
   ],
   'national-employment-support': [
@@ -146,6 +158,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '고용노동부 2027년 구직촉진수당 인상 (moel.go.kr)', url: 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20433' },
     { label: '고용노동부 청년 첫취업지원제도 안내 (moel.go.kr)', url: 'https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20261000161' },
     { label: '고용노동부 2027년도 국민취업지원제도 민간위탁기관 모집 공고 (moel.go.kr)', url: 'https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200098' },
+    { label: '국가법령정보센터 구직자취업촉진법 (law.go.kr)', url: 'https://www.law.go.kr/법령/구직자취업촉진및생활안정지원에관한법률' },
     { label: '국가법령정보센터 구직자취업촉진법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/구직자취업촉진및생활안정지원에관한법률시행령' },
   ],
   'energy-voucher': [
@@ -167,6 +180,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '국가법령정보센터 긴급지원지원금액 고시 (law.go.kr)', url: 'https://www.law.go.kr/행정규칙/긴급지원지원금액및재산의합계액기준' },
     { label: '국가법령정보센터 긴급복지지원 금융재산 기준 (law.go.kr)', url: 'https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000290214' },
     { label: '국가법령정보센터 긴급복지지원법 (law.go.kr)', url: 'https://www.law.go.kr/법령/긴급복지지원법' },
+    { label: '보건복지부 긴급복지 우선드림 브리핑 (korea.kr)', url: 'https://www.korea.kr/briefing/policyBriefingView.do?newsId=156790377' },
   ],
 
   // ── 조회서비스 ──────────────────────────────────────────────────
@@ -214,7 +228,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'gov24-print-refund': [
     { label: '정부24 전자결제 안내 (gov.kr)', url: 'https://www.gov.kr/new_info/customer/AA090_info_customer_elect.jsp' },
-    { label: '정부24 자주묻는질문 — 수수료·환불 (gov.kr)', url: 'https://m.gov.kr/portal/faq/500' },
+    { label: '정부24 자주묻는질문 — 수수료 구성 (gov.kr)', url: 'https://m.gov.kr/portal/faq/500' },
   ],
   'delegation-form-rejected': [
     { label: '국가법령정보센터 주민등록법 (law.go.kr)', url: 'https://www.law.go.kr/법령/주민등록법' },
@@ -238,6 +252,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '정책브리핑 기초연금 신청간주 제도 시행 (korea.kr)', url: 'https://www.korea.kr/multi/visualNewsView.do?newsId=148969138' },
     { label: '보건복지부 2026년 기초연금 선정기준액 (mohw.go.kr)', url: 'https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1488478&mid=a10503010100' },
     { label: '보건복지부 기초연금 온라인 신청 개선 안내 (kdi.re.kr)', url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=288747' },
+    { label: '보건복지부 2026년 기초연금 사업안내 개정본 PDF — 경상남도 게시 (gyeongnam.go.kr)', url: 'https://welfare.gyeongnam.go.kr/board/atchDown.do?no=318' },
     { label: '사회보장정보시스템 수급희망 이력관리제 (ssis.or.kr)', url: 'https://www.ssis.or.kr/lay1/bbs/S1T67C101/B/101/view.do?article_seq=115442' },
   ],
   'seizure-protected-account': [
@@ -254,17 +269,20 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '금융위원회 사망자 명의 금융거래 차단 안내 (fsc.go.kr)', url: 'https://www.fsc.go.kr/no010101/87657' },
     { label: '금융감독원 상속인 금융거래조회 (fss.or.kr)', url: 'https://fss.or.kr/fss/cvpl/inhCerEc/main.do?menuNo=200010' },
     { label: '국세청 상속세 신고 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2328&cntntsId=7722' },
+    { label: '국민콜110 취득세 지분 전자신고 문답 (110.go.kr)', url: 'https://www.110.go.kr/data/counselView.do?num=A01_720906' },
     { label: '국가법령정보센터 자동차등록령 (law.go.kr)', url: 'https://www.law.go.kr/법령/자동차등록령' },
   ],
   'voluntary-continuous-insurance': [
     { label: '국민건강보험 임의계속가입 안내 (nhis.or.kr)', url: 'https://www.nhis.or.kr/nhis/policy/wbhada05500m01.do' },
     { label: '국민건강보험 소득 정산제도 안내 (nhis.or.kr)', url: 'https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?mode=view&articleNo=10946867' },
     { label: '국가법령정보센터 국민건강보험법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/국민건강보험법시행령' },
+    { label: '국가법령정보센터 국민건강보험법 시행규칙 (law.go.kr)', url: 'https://www.law.go.kr/법령/국민건강보험법시행규칙' },
     { label: '찾기쉬운 생활법령정보 — 실업자의 직장가입자 자격 유지 (easylaw.go.kr)', url: 'https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=1063&csmfldClsfSeq=13&itrfldNo=2&itritmNo=1&itrrlNo=3' },
   ],
   'minor-child-documents': [
     { label: '전자가족관계등록시스템 발급 안내 (efamily.scourt.go.kr)', url: 'https://efamily.scourt.go.kr' },
     { label: '정부24 출입국에 관한 사실증명 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000024' },
+    { label: '행정안전부 자녀 출입국 증명 온라인 대리 발급 안내 (korea.kr)', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773550' },
     { label: '정부24 주민등록표 등본(초본) 발급 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000015' },
     { label: '찾기쉬운 생활법령정보 — 가족관계등록부 발급·열람 (easylaw.go.kr)', url: 'https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=707&csmfldClsfSeq=1&itrfldNo=1&itritmNo=1&itrrlNo=2' },
     { label: '국가법령정보센터 주민등록법 (law.go.kr)', url: 'https://www.law.go.kr/법령/주민등록법' },
@@ -279,6 +297,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '정부24 자동차 이전등록 신청 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?HighCtgCD=A09006&CappBizCD=15000000370' },
     { label: '국가법령정보센터 지방세법 제130조 (law.go.kr)', url: 'https://www.law.go.kr/법령/지방세법/제130조' },
     { label: '국가법령정보센터 지방세법 제132조 (law.go.kr)', url: 'https://www.law.go.kr/법령/지방세법/제132조' },
+    { label: '국가법령정보센터 질서위반행위규제법 (law.go.kr)', url: 'https://www.law.go.kr/법령/질서위반행위규제법' },
   ],
   'school-entry-notice': [
     { label: '정부24 취학통지서 온라인 신청·발급 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/134200005008' },
@@ -294,16 +313,19 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '국민연금공단 실업크레딧 신청 (nps.or.kr)', url: 'https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN24001073' },
     { label: '정부24 실업크레딧 지원 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/B55201500004' },
     { label: '국민연금공단 실업크레딧 부담액 안내 (npsonair.kr)', url: 'https://www.npsonair.kr/advantages/detail.html?strIdx=4033' },
+    { label: '국가법령정보센터 국민연금법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/국민연금법시행령' },
   ],
   'energy-voucher-overlap': [
     { label: '에너지바우처 지원 안내 (energyv.or.kr)', url: 'https://www.energyv.or.kr/info/support_info.do' },
     { label: '연탄전환 에너지바우처 안내 (energyv.or.kr)', url: 'https://www.energyv.or.kr/info/coal_support_info.do' },
     { label: '등유바우처 안내 — 2024년도 신청 종료 (energyv.or.kr)', url: 'https://www.energyv.or.kr/info/heato_info.do' },
-    { label: '정부24 연탄쿠폰 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/145000000111' },
+    { label: '정부24 연탄쿠폰 신청 안내 — 금액은 2025년 기준 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/145000000111' },
+    { label: '국가법령정보센터 에너지법 (law.go.kr)', url: 'https://www.law.go.kr/법령/에너지법' },
   ],
   'lease-report-fixed-date': [
     { label: '부동산거래관리시스템 주택임대차계약신고 (rtms.molit.go.kr)', url: 'https://rtms.molit.go.kr/main/serviceInfo.do' },
     { label: '찾기쉬운 생활법령정보 주택 임대차 계약 신고제 (easylaw.go.kr)', url: 'https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=629&csmfldClsfSeq=3&itrfldNo=2&itritmNo=2&itrrlNo=5' },
+    { label: '국가법령정보센터 부동산 거래신고 등에 관한 법률 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/부동산거래신고등에관한법률시행령' },
   ],
   'utility-discount-reapply': [
     { label: '한국전력공사 복지할인 안내 (kepco.co.kr)', url: 'https://online.kepco.co.kr/MIM021D00' },
@@ -319,7 +341,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '행정안전부 보조금24 안내 (mois.go.kr)', url: 'https://www.mois.go.kr' },
   ],
   'car-tax-exemption-clawback': [
-    { label: '국가법령정보센터 지방세특례제한법 (law.go.kr)', url: 'https://www.law.go.kr' },
+    { label: '국가법령정보센터 지방세특례제한법 (law.go.kr)', url: 'https://www.law.go.kr/법령/지방세특례제한법' },
     { label: '찾기쉬운 생활법령정보 다자녀가구 자동차 취득세 감면 (easylaw.go.kr)', url: 'https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=1126&csmfldClsfSeq=13&itrfldNo=6&itritmNo=1&itrrlNo=1' },
   ],
   'bulky-waste-fee-analysis': [
