@@ -95,21 +95,21 @@ export const documents: DocumentInfo[] = [
         type: 'kiosk',
         name: '무인발급기',
         fee: '1통 200원',
-        note: '지문 인증 필요 — 인증 반복 실패 시 주민센터 창구가 확실',
+        note: '지문 인증 필요(모바일 주민등록증을 받는 기기도 있음) — 인증 반복 실패 시 주민센터 창구가 확실',
         basedOn: ['sibling-document-issuance', 'kiosk-fingerprint-fail'],
       },
       {
         type: 'counter',
         name: '주민센터 창구',
         fee: '1통 400원',
-        note: '신분증 필요, 옵션 선택을 창구에서 상담 가능. 타인 등본은 위임장·대리인 신분증 지참',
+        note: '신분증 필요, 옵션 선택을 창구에서 상담 가능. 세대가 다른 사람의 등본은 위임장, 맡긴 사람(사본 가능)과 대리인의 신분증 지참 — 세대주의 배우자·직계혈족은 위임장 없이 가능',
         basedOn: ['sibling-document-issuance'],
       },
     ],
     validityNote:
       '법적 유효기간은 없으나 제출처에 따라 발급 후 1~3개월 이내 서류만 인정하는 경우가 많음 — 제출 직전 발급 권장',
     optionNote:
-      '주민등록번호 뒷자리·세대원 전원 기재·변동 사유·병역 사항 포함 여부를 선택. 제출처가 명시한 항목은 빠짐없이 포함하고, 명시되지 않은 민감 항목은 비표시 권장. 은행 대출은 세대원 전원 기재에 뒷자리 표시까지 요구하기도 함. 온라인 발급은 본인·세대원 서류만 가능',
+      '"일반"은 세대주·배우자 외 가족을 "세대원"으로만 표시(2026년 10월 29일부터) — 부모·자녀 관계까지 확인하는 제출처라면 "상세" 선택. 주민등록번호 뒷자리·세대원 전원 기재·변동 사유·병역 사항 포함 여부도 선택. 제출처가 명시한 항목은 빠짐없이 포함하고, 명시되지 않은 민감 항목은 비표시 권장. 은행 대출은 세대원 전원 기재에 뒷자리 표시까지 요구하기도 함. 온라인 발급은 본인·세대원 서류만 가능',
   },
   {
     slug: 'resident-registration-abstract',
@@ -119,7 +119,7 @@ export const documents: DocumentInfo[] = [
         type: 'online',
         name: '정부24 (gov.kr)',
         fee: '무료',
-        note: '본인 것만 인터넷 발급 가능',
+        note: '본인과 같은 세대원 것까지 인터넷 발급 가능',
       },
       {
         type: 'kiosk',
@@ -130,7 +130,7 @@ export const documents: DocumentInfo[] = [
         type: 'counter',
         name: '주민센터 창구',
         fee: null,
-        note: '타인 초본은 위임장과 신분증을 갖춰 방문',
+        note: '세대가 다른 사람의 초본은 위임장과 신분증을 갖춰 방문 — 배우자·직계혈족은 위임장 없이 가능',
       },
     ],
     validityNote: null,
@@ -145,7 +145,7 @@ export const documents: DocumentInfo[] = [
         type: 'online',
         name: '대법원 전자가족관계등록시스템 (efamily.scourt.go.kr)',
         fee: '무료',
-        note: '정부24에서도 같은 증명서를 무료로 발급 가능. 재외국민은 재외국민 가족관계등록사무소 이용',
+        note: '정부24의 신청 단추도 이 시스템으로 연결됨. 재외국민은 재외국민 가족관계등록사무소 이용',
       },
       {
         type: 'counter',
@@ -157,7 +157,7 @@ export const documents: DocumentInfo[] = [
     ],
     validityNote: null,
     optionNote:
-      '일반(현재 유효 관계만)·상세(과거 이력 포함)·특정(선택 항목만) 중 선택 — 제출처가 상세를 명시하지 않았다면 일반으로 시작. 상속 절차에서는 사망자 기준 "폐쇄" 증명서를 요구받을 수 있음. 형제 관계 증명은 본인 기준이 아닌 부모 기준 증명서로 발급. 온라인 발급 범위는 본인·배우자·직계혈족',
+      '일반(현재 유효 관계만)·상세(과거 이력 포함)·특정(선택 항목만) 중 선택 — 제출처가 상세를 명시하지 않았다면 일반으로 시작. 상속 절차에서는 사망자 기준 "폐쇄" 증명서를 요구받을 수 있음. 형제 관계 증명은 본인 기준이 아닌 부모 기준 "상세" 증명서로 발급. 온라인 발급 범위는 본인·배우자·직계혈족',
   },
   {
     slug: 'seal-certificate',
@@ -167,19 +167,13 @@ export const documents: DocumentInfo[] = [
         type: 'online',
         name: '정부24 (gov.kr)',
         fee: null,
-        note: '일반용 일부만 온라인 발급 가능(2024.10~). 본인 한정, 온라인 대리 발급 불가. 위변조 방지로 PDF 저장이 제한될 수 있어 프린터 필요',
+        note: '일반용 일부만 온라인 발급 가능(2024년 9월 30일~). 본인 한정, 온라인 대리 발급 불가. 위변조 방지로 PDF 저장이 제한될 수 있어 프린터 필요',
       },
       {
         type: 'counter',
         name: '주민센터 창구',
         fee: null,
-        note: '부동산·자동차 매도용, 법원·금융기관 제출용은 방문 발급만 가능. 대리 발급은 위임장·인감도장 날인·양쪽 신분증 필요. 최초 인감 신고도 방문 필수',
-      },
-      {
-        type: 'kiosk',
-        name: '무인발급기',
-        fee: null,
-        note: '프린터가 없을 때의 대안 경로로 안내됨',
+        note: '부동산·자동차 매도용, 법원·금융기관 제출용은 방문 발급만 가능. 대리 발급은 본인이 자필로 쓴 위임장과 양쪽 신분증 필요(서명이나 도장 중 하나, 인감도장이 아니어도 됨). 무인발급기에서는 나오지 않음. 최초 인감 신고도 방문 필수',
       },
     ],
     validityNote: null,
@@ -193,18 +187,18 @@ export const documents: DocumentInfo[] = [
       {
         type: 'online',
         name: '대법원 인터넷등기소 (iros.go.kr)',
-        fee: '열람 700원 / 발급(출력) 1,000원',
+        fee: '열람 1,100원 / 발급(출력) 1,400원',
         note: '열람본은 법적 효력이 없어 제출 시 거부될 수 있음 — 제출용은 반드시 발급(출력) 선택. 재출력은 결제 후 1시간 이내만 무료. 주소만 알면 누구나 발급 가능',
       },
       {
         type: 'kiosk',
         name: '법원·행정안전부 무인발급기',
-        fee: null,
+        fee: '1통 1,400원',
       },
       {
         type: 'counter',
         name: '등기소 창구',
-        fee: null,
+        fee: '1통 1,600원 (20장까지)',
         note: '주민센터·정부24에서는 발급되지 않음',
       },
     ],
@@ -266,7 +260,7 @@ export const documents: DocumentInfo[] = [
     channels: [
       {
         type: 'online',
-        name: '국민건강보험공단 (nhis.or.kr)',
+        name: '국민건강보험공단 (www.nhis.or.kr)',
         fee: '무료',
         note: '본인인증 후 즉시 PDF 저장·출력, 위변조 방지 마크 포함',
       },
@@ -306,7 +300,7 @@ export const documents: DocumentInfo[] = [
     channels: [
       {
         type: 'online',
-        name: '국민건강보험공단 (nhis.or.kr)',
+        name: '국민건강보험공단 (www.nhis.or.kr)',
         fee: '무료',
         note: '제출용 기본 경로. 최근 3년 내 납부 내역 발급 가능',
       },
@@ -543,7 +537,7 @@ export const situations: Situation[] = [
         extraDocuments: [
           {
             slug: 'real-estate-registration-certificate',
-            note: '제출용은 열람(700원)이 아닌 발급(1,000원)본. 은행 요구 형식(말소사항 포함 여부 등)을 먼저 확인',
+            note: '제출용은 열람본이 아닌 발급본(인터넷 1,400원). 은행 요구 형식(말소사항 포함 여부 등)을 먼저 확인',
             basedOn: ['real-estate-registration-certificate'],
           },
           {
@@ -588,7 +582,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'resident-registration-copy',
-        note: '부양가족 확인 목적이면 세대원 전원 기재 — 인사팀 제출 안내문의 옵션 조건 확인',
+        note: '부양가족 확인 목적이면 세대원 전원 기재 + "상세" — 인사팀 제출 안내문의 옵션 조건 확인',
         basedOn: ['resident-registration-copy'],
       },
     ],
@@ -669,7 +663,7 @@ export const situations: Situation[] = [
         extraDocuments: [
           {
             slug: 'real-estate-registration-certificate',
-            note: '갑구 소유자·을구 근저당 확인. 계약 당일과 잔금 당일에 각각 최신본 재확인(확인용은 열람 700원으로 충분)',
+            note: '갑구 소유자·을구 근저당 확인. 계약 당일과 잔금 당일에 각각 최신본 재확인(확인용은 인터넷 열람 1,100원으로 충분)',
             basedOn: ['real-estate-registration-certificate'],
           },
           {
@@ -758,7 +752,7 @@ export const situations: Situation[] = [
     documents: [
       {
         slug: 'family-relation-certificate',
-        note: '상속 절차에서는 사망자 기준 "폐쇄" 증명서를 요구받을 수 있고, 여러 종류(가족관계·기본증명서 등)를 동시에 요구하기도 함. 형제 관계 증명은 부모 기준 증명서로',
+        note: '상속 절차에서는 사망자 기준 "폐쇄" 증명서를 요구받을 수 있고, 여러 종류(가족관계·기본증명서 등)를 동시에 요구하기도 함. 형제 관계 증명은 부모 기준 "상세" 증명서로',
         basedOn: ['family-relation-certificate', 'sibling-document-issuance'],
       },
       {
@@ -769,7 +763,7 @@ export const situations: Situation[] = [
     ],
     notes: [
       {
-        text: '사망신고(사망 사실을 안 날부터 1개월)와 함께 안심상속 원스톱 서비스를 신청하면 금융·부동산·자동차·세금·연금을 한 번에 조회(기한: 사망일이 속한 달의 말일부터 1년, 온라인은 1·2순위 상속인만). 사망신고 후 따로 신청할 때는 가족관계증명서 등 상속관계 확인 서류가 추가됨',
+        text: '사망신고(사망 사실을 안 날부터 1개월)와 함께 안심상속 원스톱 서비스를 신청하면 금융·부동산·자동차·세금·연금을 한 번에 조회(기한: 사망일이 속한 달의 말일부터 1년, 2026년 12월 30일부터 2년. 온라인은 직계비속·직계존속과 배우자만). 사망신고 후 따로 신청할 때는 가족관계증명서 등 상속관계 확인 서류가 추가됨',
         basedOn: ['deceased-family-affairs'],
       },
       {
@@ -869,7 +863,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'real-estate-registration-certificate',
-        note: '법원 제출용은 열람(700원)이 아닌 발급(출력, 1,000원)을 선택해야 함',
+        note: '법원 제출용은 열람본이 아닌 발급(출력)본을 선택해야 함 — 인터넷 1,400원',
         basedOn: ['real-estate-registration-certificate'],
       },
     ],

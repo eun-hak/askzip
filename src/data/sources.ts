@@ -14,25 +14,32 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'resident-registration-copy': [
     { label: '정부24 주민등록등본 발급 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/PTR000051017' },
+    { label: '행정안전부 등·초본 관계 표시 변경 안내 (korea.kr)', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156786805' },
+    { label: '국가법령정보센터 주민등록법 (law.go.kr)', url: 'https://www.law.go.kr/법령/주민등록법' },
   ],
   'resident-registration-abstract': [
     { label: '정부24 주민등록초본 발급 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/PTR000051018' },
+    { label: '국가법령정보센터 주민등록법 (law.go.kr)', url: 'https://www.law.go.kr/법령/주민등록법' },
   ],
   'family-relation-certificate': [
     { label: '전자가족관계등록시스템 증명서 발급 (efamily.scourt.go.kr)', url: 'https://efamily.scourt.go.kr' },
+    { label: '국가법령정보센터 가족관계의 등록 등에 관한 법률 (law.go.kr)', url: 'https://www.law.go.kr/법령/가족관계의등록등에관한법률' },
   ],
   'health-insurance-payment-proof': [
     { label: '국민건강보험 납부확인서 발급 (nhis.or.kr)', url: 'https://www.nhis.or.kr' },
   ],
   'real-estate-registration-certificate': [
     { label: '인터넷등기소 등기부등본 발급 (iros.go.kr)', url: 'https://www.iros.go.kr' },
+    { label: '국가법령정보센터 등기사항증명서 등 수수료규칙 (law.go.kr)', url: 'https://www.law.go.kr/법령/등기사항증명서등수수료규칙' },
   ],
   'building-register': [
     { label: '정부24 건축물대장 발급 (gov.kr)', url: 'https://www.gov.kr' },
     { label: '세움터 건축물대장 조회 (eais.go.kr)', url: 'https://cloud.eais.go.kr' },
   ],
   'seal-certificate': [
-    { label: '정부24 인감증명서 발급 (gov.kr)', url: 'https://www.gov.kr' },
+    { label: '정부24 인감증명서 발급 안내 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000025' },
+    { label: '국가법령정보센터 인감증명법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/인감증명법시행령' },
+    { label: '정책브리핑 인감증명서 온라인 발급 시작 (korea.kr)', url: 'https://www.korea.kr/news/policyNewsView.do?newsId=148928691' },
   ],
   'land-register': [
     { label: '정부24 토지·임야대장 발급 (gov.kr)', url: 'https://www.gov.kr' },
@@ -54,6 +61,9 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '정부24 외국인 등의 세대별 주민등록표 기록 등 신청 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?HighCtgCD=A01010&CappBizCD=17410000015' },
     { label: '하이코리아 증명서 발급 안내 (hikorea.go.kr)', url: 'https://www.hikorea.go.kr' },
     { label: '전자가족관계등록시스템 (efamily.scourt.go.kr)', url: 'https://efamily.scourt.go.kr' },
+    { label: '가족관계등록예규 — 기록대상자가 외국인인 경우의 기록방법 (law.go.kr)', url: 'https://www.law.go.kr/행정규칙/기록대상자가외국인인경우의기록방법에관한예규' },
+    { label: '가족관계등록예규 — 인터넷 열람·발급 업무처리지침 (law.go.kr)', url: 'https://www.law.go.kr/행정규칙/인터넷에의한등록부등의기록사항열람및등록사항별증명서발급등에관한업무처리지침' },
+    { label: '국가법령정보센터 주민등록법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/주민등록법시행령' },
   ],
   'overseas-korean-authentication': [
     { label: '재외동포청 재외동포인증센터 안내 (oka.go.kr)', url: 'https://www.oka.go.kr' },
@@ -164,12 +174,15 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'iros-search-fail': [
     { label: '대법원 인터넷등기소 (iros.go.kr)', url: 'https://www.iros.go.kr' },
+    { label: '국가법령정보센터 등기사항증명서 등 수수료규칙 (law.go.kr)', url: 'https://www.law.go.kr/법령/등기사항증명서등수수료규칙' },
     { label: '행정안전부 주소정보누리집 (juso.go.kr)', url: 'https://www.juso.go.kr' },
     { label: '정부24 건축물대장 발급·열람 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=15000000098' },
   ],
   'kiosk-fingerprint-fail': [
     { label: '정책브리핑 무인민원발급기 지문 인식 안내 (korea.kr)', url: 'https://www.korea.kr/multi/visualNewsView.do?newsId=148909842' },
     { label: '정부24 주민등록증 재발급 신청 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000018' },
+    { label: '행정안전부 주민등록증 재발급·수수료 안내 (mois.go.kr)', url: 'https://www.mois.go.kr/frt/sub/a06/b06/IDCard_3/screen.do' },
+    { label: '국가법령정보센터 주민등록법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/주민등록법시행령' },
   ],
   'nhis-refund-smishing': [
     { label: '국민건강보험 본인부담상한액 초과금 신청 (nhis.or.kr)', url: 'https://www.nhis.or.kr/nhis/minwon/minwonServiceBoard.do?mode=view&articleNo=10945830' },
@@ -180,7 +193,8 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '정부24 자주묻는질문 — 수수료·환불 (gov.kr)', url: 'https://m.gov.kr/portal/faq/500' },
   ],
   'delegation-form-rejected': [
-    { label: '국가법령정보센터 주민등록법 시행규칙 (law.go.kr)', url: 'https://www.law.go.kr' },
+    { label: '국가법령정보센터 주민등록법 시행규칙 (law.go.kr)', url: 'https://www.law.go.kr/법령/주민등록법시행규칙' },
+    { label: '국가법령정보센터 인감증명법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/인감증명법시행령' },
     { label: '정부24 인감증명서 발급 안내 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000025' },
     { label: '정책브리핑 인감증명서 온라인 발급 (korea.kr)', url: 'https://www.korea.kr/news/policyNewsView.do?newsId=148928691' },
   ],
@@ -192,7 +206,8 @@ export const articleSources: Record<string, ArticleSource[]> = {
   'sibling-document-issuance': [
     { label: '전자가족관계등록시스템 (efamily.scourt.go.kr)', url: 'https://efamily.scourt.go.kr' },
     { label: '정부24 주민등록표 등본(초본) 발급 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000015' },
-    { label: '국가법령정보센터 주민등록법 (law.go.kr)', url: 'https://www.law.go.kr' },
+    { label: '국가법령정보센터 주민등록법 (law.go.kr)', url: 'https://www.law.go.kr/법령/주민등록법' },
+    { label: '국가법령정보센터 가족관계의 등록 등에 관한 법률 (law.go.kr)', url: 'https://www.law.go.kr/법령/가족관계의등록등에관한법률' },
   ],
   'basic-pension-history-management': [
     { label: '정책브리핑 기초연금 신청간주 제도 시행 (korea.kr)', url: 'https://www.korea.kr/multi/visualNewsView.do?newsId=148969138' },
@@ -207,6 +222,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'deceased-family-affairs': [
     { label: '정부24 안심상속 원스톱 서비스 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/442000000189' },
+    { label: '행정안전부 안심상속 신청 기한 연장 안내 (korea.kr)', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793530' },
     { label: '금융감독원 상속인 금융거래조회 (fss.or.kr)', url: 'https://fss.or.kr/fss/cvpl/inhCerEc/main.do?menuNo=200010' },
     { label: '국세청 상속세 신고 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2328&cntntsId=7722' },
   ],
@@ -219,6 +235,8 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '전자가족관계등록시스템 발급 안내 (efamily.scourt.go.kr)', url: 'https://efamily.scourt.go.kr' },
     { label: '정부24 주민등록표 등본(초본) 발급 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000015' },
     { label: '찾기쉬운 생활법령정보 — 가족관계등록부 발급·열람 (easylaw.go.kr)', url: 'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=707&ccfNo=1&cciNo=1&cnpClsNo=2' },
+    { label: '국가법령정보센터 주민등록법 (law.go.kr)', url: 'https://www.law.go.kr/법령/주민등록법' },
+    { label: '행정안전부 등·초본 관계 표시 변경 안내 (korea.kr)', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156786805' },
   ],
   'auto-debit-still-charged': [
     { label: '계좌정보통합관리서비스 페이인포 (payinfo.or.kr)', url: 'https://www.payinfo.or.kr' },

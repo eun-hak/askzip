@@ -19,7 +19,7 @@ export const realEstateRegistrationCertificate: Article = {
   category: 'civil-documents',
   tags: ['등기부등본', '인터넷등기소', '부동산'],
   publishedAt: '2026-06-16',
-  updatedAt: '2026-07-14',
+  updatedAt: '2026-12-23',
   readingTime: 7,
   toc: [
     { id: 'what', title: '등기부등본이란?' },
@@ -33,8 +33,8 @@ export const realEstateRegistrationCertificate: Article = {
   ],
   summary: [
     { label: '발급 기관', value: '대법원 인터넷등기소 (iros.go.kr)' },
-    { label: '열람 수수료', value: '700원 (법적 효력 없음)' },
-    { label: '발급 수수료', value: '1,000원 (제출용)' },
+    { label: '열람 수수료', value: '인터넷 1,100원 (법적 효력 없음)' },
+    { label: '발급 수수료', value: '인터넷 1,400원 (제출용)' },
     { label: '발급 방법', value: '인터넷, 무인발급기, 등기소 창구' },
   ],
   content: [
@@ -118,9 +118,13 @@ export const realEstateRegistrationCertificate: Article = {
       type: 'table',
       headers: ['구분', '수수료', '용도'],
       rows: [
-        ['열람', '700원', '개인 확인용 (법적 효력 없음)'],
-        ['발급(출력)', '1,000원', '관공서·금융기관·법원 제출용'],
+        ['열람', '인터넷 1,100원', '개인 확인용 (법적 효력 없음)'],
+        ['발급(출력)', '인터넷·무인발급기 1,400원, 등기소 창구 1,600원', '관공서·금융기관·법원 제출용'],
       ],
+    },
+    {
+      type: 'notice',
+      text: '등기 수수료는 2026년 11월 23일부터 올랐습니다. 인터넷 기준으로 열람은 700원에서 1,100원으로, 발급은 1,000원에서 1,400원으로 바뀌었는데 옛 금액을 그대로 적어 둔 안내가 아직 남아 있습니다. 등기소 창구에서는 1통이 20장을 넘으면 초과 1장마다 50원이 더 붙습니다.',
     },
     {
       type: 'paragraph',
@@ -213,9 +217,9 @@ export const realEstateRegistrationCertificate: Article = {
       type: 'faq',
       items: [
         {
-          question: '700원짜리로 뽑아 제출했더니 안 받아준다고 해요.',
+          question: '열람용으로 뽑아 제출했더니 안 받아준다고 해요.',
           answer:
-            '700원은 "열람"본으로 개인 확인용이라 법적 효력이 없어 제출 시 거부됩니다. 관공서·금융기관·법원 제출용은 1,000원짜리 "발급(출력)"본을 선택해야 합니다. 화면에서 "열람"과 "발급(출력)"을 헷갈리지 않도록 주의하세요.',
+            '"열람"본은 개인 확인용이라 법적 효력이 없어 제출 시 거부됩니다. 관공서·금융기관·법원에 낼 서류라면 "발급(출력)"본을 선택해야 합니다. 인터넷 수수료도 열람 1,100원, 발급 1,400원으로 다르니 결제 전에 어느 쪽을 골랐는지 확인하세요.',
         },
         {
           question: '주소를 정확히 입력했는데 검색 결과가 안 나와요.',

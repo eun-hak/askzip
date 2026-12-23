@@ -8,7 +8,7 @@ export const irosSearchFail: Article = {
   category: 'civil-documents',
   tags: ['등기부등본', '인터넷등기소', '주소검색'],
   publishedAt: '2026-08-19',
-  updatedAt: '2026-08-19',
+  updatedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'why', title: '검색이 안 되는 원인은 크게 세 갈래' },
@@ -22,7 +22,7 @@ export const irosSearchFail: Article = {
     { label: '발급 기관', value: '대법원 인터넷등기소 (iros.go.kr)' },
     { label: '검색 수단', value: '지번·도로명주소·부동산 고유번호·지도' },
     { label: '우회 확인', value: '건축물대장 (정부24 인터넷 무료)' },
-    { label: '수수료', value: '열람 700원 / 발급 1,000원' },
+    { label: '수수료', value: '인터넷 열람 1,100원 / 발급 1,400원' },
   ],
   content: [
     {

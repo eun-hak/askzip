@@ -21,7 +21,7 @@ const article: Article = {
   ],
   summary: [
     { label: '발급 기관', value: '국민건강보험공단' },
-    { label: '사이트', value: 'nhis.or.kr' },
+    { label: '사이트', value: 'www.nhis.or.kr' },
     { label: '소요 시간', value: '약 3분 (온라인)' },
     { label: '수수료', value: '무료' },
   ],
@@ -52,7 +52,7 @@ const article: Article = {
       type: 'table',
       headers: ['경로', '이용 방법', '이런 경우에'],
       rows: [
-        ['공단 홈페이지', 'nhis.or.kr 로그인 → 증명서 발급', 'PC에서 PDF 저장·출력까지 한 번에 할 때'],
+        ['공단 홈페이지', 'www.nhis.or.kr 로그인 → 증명서 발급', 'PC에서 PDF 저장·출력까지 한 번에 할 때'],
         ['The건강보험 앱', '앱 로그인 → 증명서 발급 메뉴', '모바일로 제출용 파일이 필요할 때'],
         ['정부24', '"보험료 납부확인서" 검색 후 발급', '단순 확인용으로 볼 때 (제출용은 부적합할 수 있음)'],
         ['공단 지사 방문', '신분증 지참 후 창구 신청', '인증 수단이 없거나 온라인 발급이 막혔을 때'],
@@ -73,7 +73,7 @@ const article: Article = {
         {
           step: 1,
           title: '국민건강보험공단 홈페이지 접속',
-          description: 'nhis.or.kr 에 접속합니다.',
+          description: 'www.nhis.or.kr 에 접속합니다.',
         },
         {
           step: 2,

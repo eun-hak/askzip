@@ -125,8 +125,8 @@ export const fourMajorInsuranceHistory: Article = {
       headers: ['보험 종류', '조회 기관', '사이트'],
       rows: [
         ['국민연금', '국민연금공단', 'nps.or.kr → 내 연금 알아보기'],
-        ['건강보험', '국민건강보험공단', 'nhis.or.kr → 민원여기요'],
-        ['고용보험', '근로복지공단', 'ei.go.kr → 개인서비스'],
+        ['건강보험', '국민건강보험공단', 'www.nhis.or.kr → 민원여기요'],
+        ['고용보험', '근로복지공단', '고용24(www.work24.go.kr) 로그인 후 조회'],
         ['산재보험', '근로복지공단', 'comwel.or.kr → 개인서비스'],
       ],
     },
