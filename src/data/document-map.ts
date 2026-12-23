@@ -95,21 +95,21 @@ export const documents: DocumentInfo[] = [
         type: 'kiosk',
         name: '무인발급기',
         fee: '1통 200원',
-        note: '지문 인증 필요(모바일 주민등록증을 받는 기기도 있음) — 인증 반복 실패 시 주민센터 창구가 확실',
+        note: '지문 인증 필요(모바일 신분증을 받는 기기도 있음) — 인증이 계속 실패하면 신분증을 들고 주민센터 창구로',
         basedOn: ['sibling-document-issuance', 'kiosk-fingerprint-fail'],
       },
       {
         type: 'counter',
         name: '주민센터 창구',
         fee: '1통 400원',
-        note: '신분증 필요, 옵션 선택을 창구에서 상담 가능. 세대가 다른 사람의 등본은 위임장, 맡긴 사람(사본 가능)과 대리인의 신분증 지참 — 세대주의 배우자·직계혈족은 위임장 없이 가능',
+        note: '신분증 필요, 옵션 선택을 창구에서 상담 가능. 세대가 다른 사람의 등본은 위임장, 맡긴 사람(사본 가능)과 대리인의 신분증 지참 — 세대주의 배우자·직계혈족은 위임장 없이 가능(이혼한 부모와 따로 사는 자녀는 그 부모의 초본만 가능)',
         basedOn: ['sibling-document-issuance'],
       },
     ],
     validityNote:
-      '법적 유효기간은 없으나 제출처에 따라 발급 후 1~3개월 이내 서류만 인정하는 경우가 많음 — 제출 직전 발급 권장',
+      '제출처가 발급한 지 몇 개월 안의 서류만 받기도 함(부동산 등기 신청용은 발행일부터 3개월 이내) — 제출 직전 발급 권장',
     optionNote:
-      '"일반"은 세대주·배우자 외 가족을 "세대원"으로만 표시(2026년 10월 29일부터) — 부모·자녀 관계까지 확인하는 제출처라면 "상세" 선택. 주민등록번호 뒷자리·세대원 전원 기재·변동 사유·병역 사항 포함 여부도 선택. 제출처가 명시한 항목은 빠짐없이 포함하고, 명시되지 않은 민감 항목은 비표시 권장. 은행 대출은 세대원 전원 기재에 뒷자리 표시까지 요구하기도 함. 온라인 발급은 본인·세대원 서류만 가능',
+      '"일반"은 세대주·배우자 외 가족을 "세대원"으로만 표시(2026년 10월 29일부터) — 부모·자녀 관계까지 확인하는 제출처라면 "상세" 선택. 주민등록번호 뒷자리·세대원 이름·과거 주소 변동 사항 포함 여부도 선택(병역 사항은 초본에만 있음). 제출처가 명시한 항목은 빠짐없이 포함하고, 명시되지 않은 민감 항목은 비표시 권장. 은행 대출은 세대원 전원 기재에 뒷자리 표시까지 요구하기도 함. 온라인 발급은 본인·세대원 서류만 가능',
   },
   {
     slug: 'resident-registration-abstract',
@@ -145,19 +145,26 @@ export const documents: DocumentInfo[] = [
         type: 'online',
         name: '대법원 전자가족관계등록시스템 (efamily.scourt.go.kr)',
         fee: '무료',
-        note: '정부24의 신청 단추도 이 시스템으로 연결됨. 재외국민은 재외국민 가족관계등록사무소 이용',
+        note: '정부24의 신청 단추도 이 시스템으로 연결됨. 재외국민도 이 시스템에서 발급 가능(온라인이 어려우면 재외공관에 신청)',
+      },
+      {
+        type: 'kiosk',
+        name: '무인발급기',
+        fee: '1통 500원',
+        note: '본인 것만 발급되고 지문으로 확인(모바일 신분증은 안 됨)',
+        basedOn: ['family-relation-certificate', 'kiosk-fingerprint-fail'],
       },
       {
         type: 'counter',
         name: '창구 방문',
         fee: '1통 1,000원',
-        note: '형제자매 등 온라인 발급 범위 밖의 서류는 위임장과 양쪽 신분증을 갖춰 창구에서 발급',
+        note: '형제자매처럼 배우자·직계혈족이 아닌 사람의 서류는 위임장과 양쪽 신분증을 갖춰 창구에서 발급',
         basedOn: ['sibling-document-issuance'],
       },
     ],
     validityNote: null,
     optionNote:
-      '일반(현재 유효 관계만)·상세(과거 이력 포함)·특정(선택 항목만) 중 선택 — 제출처가 상세를 명시하지 않았다면 일반으로 시작. 상속 절차에서는 사망자 기준 "폐쇄" 증명서를 요구받을 수 있음. 형제 관계 증명은 본인 기준이 아닌 부모 기준 "상세" 증명서로 발급. 온라인 발급 범위는 본인·배우자·직계혈족',
+      '일반·상세·특정 중 선택(특정은 가족관계·기본·혼인관계증명서만) — 제출처가 상세를 명시하지 않았다면 일반으로 시작. 상속 절차에서는 사망자 기준 "폐쇄" 증명서를 요구받을 수 있음. 형제 관계 증명은 본인 기준이 아닌 부모 기준 "상세" 증명서로 발급. 온라인 발급은 본인·배우자·부모·자녀만 가능(조부모·손자녀는 창구에서 위임장 없이 발급)',
   },
   {
     slug: 'seal-certificate',
@@ -167,18 +174,18 @@ export const documents: DocumentInfo[] = [
         type: 'online',
         name: '정부24 (gov.kr)',
         fee: '무료',
-        note: '일반용 일부만 온라인 발급 가능(2024년 9월 30일~). 본인 한정, 온라인 대리 발급 불가. 위변조 방지로 PDF 저장이 제한될 수 있어 프린터 필요',
+        note: '일반용 일부만 온라인 발급 가능(2024년 9월 30일~). 본인 한정이며 미성년자 등은 제외, 온라인 대리 발급 불가. 공유 프린터는 막힐 수 있어 PC에 직접 연결된 프린터 필요',
       },
       {
         type: 'counter',
         name: '주민센터 창구',
         fee: '1통 600원',
-        note: '부동산·자동차 매도용, 법원·금융기관 제출용은 방문 발급만 가능. 대리 발급은 본인이 자필로 쓴 위임장과 양쪽 신분증 필요(서명이나 도장 중 하나, 인감도장이 아니어도 됨). 무인발급기에서는 나오지 않음. 최초 인감 신고도 방문 필수',
+        note: '부동산·자동차 매도용, 법원·금융기관 제출용은 방문 발급만 가능. 대리 발급은 17세 이상만 가능하고 본인이 자필로 쓴 위임장과 양쪽 신분증 필요(서명이나 도장 중 하나, 인감도장이 아니어도 됨). 무인발급기에서는 나오지 않음. 최초 인감 신고도 방문이 원칙',
       },
     ],
     validityNote: null,
     optionNote:
-      '용도가 구분된 인감증명서는 그 용도로만 효력 인정 — 매도용이 필요한 거래에 일반용을 내면 재발급. 제출처가 본인서명사실확인서로 대체를 인정하는지 먼저 확인하면 인감 신고 없이 처리 가능한 경우도 있음',
+      '부동산을 팔 때 내는 인감증명서는 매수자 인적사항이 적힌 매도용이어야 하고, 일반용을 내면 재발급. 인감증명서 대신 본인서명사실확인서를 내도 되고, 이때는 인감 신고가 필요 없음(제출처에 필요한 용도를 먼저 확인)',
   },
   {
     slug: 'real-estate-registration-certificate',
@@ -188,7 +195,7 @@ export const documents: DocumentInfo[] = [
         type: 'online',
         name: '대법원 인터넷등기소 (iros.go.kr)',
         fee: '열람 1,100원·발급 1,400원',
-        note: '열람본은 법적 효력이 없어 제출 시 거부될 수 있음 — 제출용은 반드시 발급(출력) 선택. 재출력은 결제 후 1시간 이내만 무료. 주소만 알면 누구나 발급 가능',
+        note: '열람본은 법적 효력이 없어 제출 시 거부될 수 있음 — 제출용은 반드시 발급(출력) 선택. 열람은 처음 본 뒤 1시간 안에 다시 볼 수 있고, 결제 후 아직 쓰지 않은 건은 3개월까지 이용 가능. 내 부동산은 회원 로그인 후 본인 인증서로 확인받아 전자문서로 발급하면 무료. 주소만 알면 누구나 발급 가능',
       },
       {
         type: 'kiosk',
@@ -262,35 +269,35 @@ export const documents: DocumentInfo[] = [
         type: 'online',
         name: '국민건강보험공단 (www.nhis.or.kr)',
         fee: '무료',
-        note: '본인인증 후 즉시 PDF 저장·출력, 위변조 방지 마크 포함',
+        note: '본인인증 후 출력·팩스 전송·전자증명서 발급',
       },
       {
         type: 'app',
-        name: 'The건강보험 앱',
+        name: '건강보험25시 앱',
         fee: '무료',
-        note: 'PDF 저장·이메일 전송 가능',
+        note: '팩스 전송·전자증명서 발급 가능(전자증명서는 정부 전자문서지갑 필요)',
       },
       {
         type: 'phone',
         name: '공단 고객센터 전화',
         fee: null,
-        note: '상담원 통해 팩스·우편 수령 — 인증 수단이 전혀 없을 때',
+        note: '1577-1000 디지털ARS로 신청해 팩스로 수령. 상담사 발급은 만 65세 이상·등록 장애인만 가능',
       },
       {
         type: 'kiosk',
         name: '무인민원발급기',
         fee: null,
-        note: '행정복지센터 등에서 지문 인증 후 출력',
+        note: '행정복지센터 등에서 지문 인증 후 출력(모바일 신분증을 받는 기기도 있음)',
       },
       {
         type: 'counter',
         name: '공단 지사 방문',
         fee: null,
-        note: '수수료가 부과될 수 있음. 이력 정정 상담을 겸할 때 유리',
+        note: '인증 수단이 없거나 이력 정정을 상담할 때. 만 14세 미만은 법정대리인이 방문해야 발급',
       },
     ],
     validityNote:
-      '법적 유효기간은 없지만 제출처에 따라 발급일로부터 1~3개월 이내만 인정하는 경우가 많고, 특히 대출 심사는 최근 발급분 요구 경향 — 제출 직전 발급 권장',
+      '제출처가 최근에 발급한 서류만 받기도 함(공단의 증명서 진위확인은 발급 후 3개월까지 조회) — 제출 직전 발급 권장',
     optionNote:
       '주민등록번호 전체 표시 출력은 제출처가 요구할 때만 체크. 퇴사 직후에는 상실신고(퇴사 다음 날부터 14일 이내) 미반영으로 상실일이 비어 나올 수 있음 — 이직 서류 마감이 임박했다면 반영 여부 먼저 확인',
   },
@@ -302,19 +309,30 @@ export const documents: DocumentInfo[] = [
         type: 'online',
         name: '국민건강보험공단 (www.nhis.or.kr)',
         fee: '무료',
-        note: '제출용 기본 경로. 최근 3년 내 납부 내역 발급 가능',
+        note: '본인인증 후 기간을 정해 출력. 지난해 납부 내역도 발급 가능',
       },
       {
         type: 'app',
-        name: 'The건강보험 앱',
+        name: '건강보험25시 앱',
         fee: null,
-        note: '모바일로 제출용 파일이 필요할 때',
+        note: '팩스로 보내거나 전자증명서로 낼 때',
+      },
+      {
+        type: 'phone',
+        name: '공단 고객센터 전화',
+        fee: null,
+        note: '1577-1000 셀프발급 — 3개월·6개월·1년·이전 연도 전체 중 선택',
       },
       {
         type: 'online',
         name: '정부24 (gov.kr)',
         fee: null,
-        note: '정부24 발급본은 "확인용" — 금융기관 등 정식 제출용으로는 반려될 수 있음',
+        note: '출력하거나 전자문서지갑으로 발급. 제출처가 공단에서 발급한 서류를 따로 요구하는지 확인',
+      },
+      {
+        type: 'kiosk',
+        name: '무인민원발급기',
+        fee: null,
       },
       {
         type: 'counter',
@@ -325,7 +343,7 @@ export const documents: DocumentInfo[] = [
     ],
     validityNote: null,
     optionNote:
-      '발급 기간 설정이 핵심 — 국가장학금은 전년도 1년 치, 금융기관 대출은 최근 3~6개월 등 제출처 요구 기간을 그대로 옮길 것. 지역가입자는 세대주 기준으로 부과되므로 세대원 명의 발급 시 내역이 비어 보일 수 있음. 지역가입자는 최근 월이 아직 부과 전이면 조회되지 않을 수 있음',
+      '발급 기간 설정이 핵심 — 제출처가 안내한 기간을 그대로 옮길 것. 직장가입자의 피부양자는 보험료를 내지 않아 발급되지 않음. 막 낸 보험료는 영업일 기준 2~3일 뒤 반영되어 그 전에는 미납으로 나올 수 있음',
   },
   {
     slug: 'income-amount-certificate',
@@ -386,7 +404,7 @@ export const documents: DocumentInfo[] = [
         type: 'kiosk',
         name: '무인발급기',
         fee: null,
-        note: '지문 인증 필요. 기기에 따라 지방세 증명 메뉴가 없는 경우도 있음',
+        note: '지문 인증 필요(모바일 신분증을 받는 기기도 있음). 기기에 따라 지방세 증명 메뉴가 없는 경우도 있음',
       },
     ],
     validityNote:
@@ -483,12 +501,12 @@ export const documents: DocumentInfo[] = [
         type: 'online',
         name: '4대사회보험 정보연계센터 (4insure.or.kr)',
         fee: '무료',
-        note: '국민연금·건강보험·고용·산재 가입 상태를 한 장에 정리. 위변조 방지 코드 포함 공식 문서',
+        note: '지금 가입된 국민연금·건강보험·고용·산재보험을 한 장에 정리. 인터넷 발급은 확인용, 다른 기관 제출용은 공단 지사에 신청',
       },
     ],
     validityNote: null,
     optionNote:
-      '현재 가입 중인 상태 중심으로 표시 — 퇴사·이직 직후에는 자격 변동 신고 반영 전일 수 있고 일용직 가입분은 빠져 보일 수 있음. 제출처가 "자격득실확인서" 등 다른 서류명을 지정했다면 그 명칭의 서류를 발급해야 함. 과거 이력의 시간 흐름이 필요하면 건강보험 자격득실확인서 쪽',
+      '지금 가입된 내역만 표시 — 지난 직장 이력은 나오지 않으므로 보험별로 각 공단에서 조회. 지난 직장의 취득일·상실일이 필요하면 건강보험 자격득실확인서. 제출처가 다른 서류명을 지정했다면 그 명칭의 서류를 발급해야 함',
   },
 ];
 
@@ -506,7 +524,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'health-insurance-eligibility-certificate',
-        note: '재직 여부를 공단 전산으로 교차 확인하는 용도 — 발급일이 최근인지 중요',
+        note: '지금 재직 중인지 확인하는 참고 자료 — 발급일 기준이 있는지 확인',
         basedOn: ['health-insurance-eligibility-certificate'],
       },
       {
@@ -516,7 +534,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'health-insurance-payment-proof',
-        note: '금융기관 대출은 최근 3~6개월 치 요구가 일반적. 정부24 확인용본이 아닌 공단 발급본으로',
+        note: '소득을 짐작하는 자료로 요구하기도 함 — 금융회사가 안내한 기간 그대로 발급',
         basedOn: ['health-insurance-payment-proof'],
       },
       {
@@ -526,7 +544,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'four-major-insurance-history',
-        note: '고용 상태 증명 자료로 활용 — 은행마다 요구 서류명이 다르므로 안내받은 명칭 그대로 발급',
+        note: '지금 4대보험에 가입돼 있는지 확인하는 자료(인터넷 발급은 확인용) — 은행마다 요구 서류명이 다르므로 안내받은 명칭 그대로 발급',
         basedOn: ['four-major-insurance-history'],
       },
     ],
@@ -572,12 +590,12 @@ export const situations: Situation[] = [
     documents: [
       {
         slug: 'health-insurance-eligibility-certificate',
-        note: '사업장명·취득일·상실일로 경력 증빙 — 이전 회사가 폐업했어도 발급 가능. 퇴사 직후엔 상실신고(14일 이내) 반영 여부부터 확인',
+        note: '사업장명·취득일·상실일로 지난 직장 이력 확인 — 공단은 경력증명용으로 쓰는 데에는 책임이 없다고 안내하니 제출처가 받는지 확인. 퇴사 직후엔 상실신고(14일 이내) 반영 여부부터 확인',
         basedOn: ['health-insurance-eligibility-certificate'],
       },
       {
         slug: 'four-major-insurance-history',
-        note: '과거 직장 이력·보험 가입 기간 확인. 이력서의 재직 기간과 취득·상실일이 다르면 소명 요구받을 수 있으니 제출 전 대조',
+        note: '지금 가입된 내역만 나옴 — 지난 직장 이력은 건강보험 자격득실확인서로 확인',
         basedOn: ['four-major-insurance-history'],
       },
       {
@@ -628,7 +646,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'health-insurance-payment-proof',
-        note: '체류 자격 연장·비자 신청에서 국내 소득 활동을 뒷받침하는 자료로 사용',
+        note: '체류 기간 연장·비자 신청에 함께 내기도 함 — 기간은 안내문에 적힌 대로 발급',
         basedOn: ['health-insurance-payment-proof'],
       },
       {
@@ -700,7 +718,7 @@ export const situations: Situation[] = [
   {
     id: 'subsidy-application',
     label: '지원금·복지 신청',
-    description: '청년월세지원·국가장학금 등 정부 지원 사업의 소득·가구 증빙 서류',
+    description: '청년월세지원 등 정부 지원 사업의 소득·가구 증빙 서류',
     documents: [
       {
         slug: 'resident-registration-copy',
@@ -714,12 +732,12 @@ export const situations: Situation[] = [
       },
       {
         slug: 'income-amount-certificate',
-        note: '소득 요건 확인 — 국가장학금은 가구 소득 산정 자료로 사용',
+        note: '소득 요건 확인 — 공고에 적힌 연도로 발급',
         basedOn: ['income-amount-certificate'],
       },
       {
         slug: 'health-insurance-payment-proof',
-        note: '국가장학금은 전년도 1월~12월 1년 치처럼 용도별 요구 기간이 다름 — 기간 설정 확인',
+        note: '사업마다 요구하는 기간이 다름 — 공고에 적힌 기간대로 발급',
         basedOn: ['health-insurance-payment-proof'],
       },
       {
@@ -734,7 +752,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'four-major-insurance-history',
-        note: '소득·고용 상태 증빙',
+        note: '지금 4대보험에 가입돼 있는지 확인',
         basedOn: ['four-major-insurance-history'],
       },
     ],
@@ -767,6 +785,10 @@ export const situations: Situation[] = [
         basedOn: ['deceased-family-affairs'],
       },
       {
+        text: '사망신고를 접수한 다음 날부터 모든 금융권에서 고인 명의 거래와 자동이체가 멈춤(입금은 가능) — 계속 내야 하는 요금은 납부 방법을 미리 바꿀 것',
+        basedOn: ['deceased-family-affairs'],
+      },
+      {
         text: '상속포기·한정승인은 상속개시 있음을 안 날부터 3개월, 상속세·상속 부동산 취득세는 사망일이 속한 달의 말일부터 6개월 이내',
         basedOn: ['deceased-family-affairs'],
       },
@@ -788,13 +810,13 @@ export const situations: Situation[] = [
       },
       {
         slug: 'resident-registration-abstract',
-        note: '차량 등록·이전 시 본인 확인용',
+        note: '차량 등록·이전 때 주소(사용본거지) 확인용. 담당 공무원의 전산 확인에 동의하면 따로 내지 않음',
         basedOn: ['resident-registration-abstract'],
       },
     ],
     notes: [
       {
-        text: '이전등록 신청 기간: 매매 15일 / 증여 20일 / 상속 6개월(자동차등록령). 양수인이 이전등록을 안 하면 양도인 대위등록 검토 — 양도증명서에 양수인 인적사항이 남아 있어야 절차가 수월하므로 계약 시 인적사항 기재를 확인',
+        text: '이전등록 신청 기간: 매매 15일 / 증여 20일 / 상속 6개월(자동차등록령). 밀린 자동차세가 있거나 과태료 체납으로 압류된 차는 먼저 내야 이전등록 가능. 양수인이 이전등록을 안 하면 양도인 대위등록 검토 — 양도증명서에 양수인 인적사항이 남아 있어야 절차가 수월하므로 계약 시 인적사항 기재를 확인',
         basedOn: ['car-transfer-seller-proxy'],
       },
     ],
@@ -821,7 +843,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'seal-certificate',
-        note: '매도인은 부동산 매도용 인감증명서 필요 — 온라인 불가, 방문 발급. 정확한 용도 명칭을 법무사·상대방에게 확인',
+        note: '매도인이 인감증명서를 낸다면 매수자 인적사항이 적힌 부동산 매도용 — 온라인 불가, 방문 발급. 본인서명사실확인서로 대신할 수 있으니 법무사에게 필요한 서류를 확인',
         basedOn: ['seal-certificate'],
       },
       {
