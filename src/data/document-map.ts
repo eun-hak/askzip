@@ -124,12 +124,12 @@ export const documents: DocumentInfo[] = [
       {
         type: 'kiosk',
         name: '무인발급기',
-        fee: null,
+        fee: '1통 200원',
       },
       {
         type: 'counter',
         name: '주민센터 창구',
-        fee: null,
+        fee: '1통 400원',
         note: '세대가 다른 사람의 초본은 위임장과 신분증을 갖춰 방문 — 배우자·직계혈족은 위임장 없이 가능',
       },
     ],
@@ -150,7 +150,7 @@ export const documents: DocumentInfo[] = [
       {
         type: 'counter',
         name: '창구 방문',
-        fee: null,
+        fee: '1통 1,000원',
         note: '형제자매 등 온라인 발급 범위 밖의 서류는 위임장과 양쪽 신분증을 갖춰 창구에서 발급',
         basedOn: ['sibling-document-issuance'],
       },
@@ -166,13 +166,13 @@ export const documents: DocumentInfo[] = [
       {
         type: 'online',
         name: '정부24 (gov.kr)',
-        fee: null,
+        fee: '무료',
         note: '일반용 일부만 온라인 발급 가능(2024년 9월 30일~). 본인 한정, 온라인 대리 발급 불가. 위변조 방지로 PDF 저장이 제한될 수 있어 프린터 필요',
       },
       {
         type: 'counter',
         name: '주민센터 창구',
-        fee: null,
+        fee: '1통 600원',
         note: '부동산·자동차 매도용, 법원·금융기관 제출용은 방문 발급만 가능. 대리 발급은 본인이 자필로 쓴 위임장과 양쪽 신분증 필요(서명이나 도장 중 하나, 인감도장이 아니어도 됨). 무인발급기에서는 나오지 않음. 최초 인감 신고도 방문 필수',
       },
     ],
@@ -187,7 +187,7 @@ export const documents: DocumentInfo[] = [
       {
         type: 'online',
         name: '대법원 인터넷등기소 (iros.go.kr)',
-        fee: '열람 1,100원 / 발급(출력) 1,400원',
+        fee: '열람 1,100원·발급 1,400원',
         note: '열람본은 법적 효력이 없어 제출 시 거부될 수 있음 — 제출용은 반드시 발급(출력) 선택. 재출력은 결제 후 1시간 이내만 무료. 주소만 알면 누구나 발급 가능',
       },
       {
@@ -457,23 +457,23 @@ export const documents: DocumentInfo[] = [
         type: 'online',
         name: '정부24 (gov.kr)',
         fee: '무료',
-        note: '내국인용. 외국인은 하이코리아(hikorea.go.kr)에서 "외국인등록 사실증명" 발급',
+        note: '외국인도 발급 가능. 미성년 자녀 것은 부모가 자녀 기준 가족관계증명서를 첨부해 대신 발급. 외국인의 국내 등록 사실은 "외국인등록 사실증명"으로 따로 발급',
       },
       {
         type: 'counter',
         name: '출입국·외국인청',
-        fee: null,
+        fee: '1통 2,000원',
         note: '기록 확인·정정 상담을 겸해야 할 때 — 기록 정정은 담당 기관을 거쳐야 함',
       },
       {
         type: 'counter',
         name: '시·군·구청, 주민센터 창구',
-        fee: null,
+        fee: '1통 2,000원',
       },
     ],
     validityNote: null,
     optionNote:
-      '증명 기간(출생일~신청 전날 중 지정)이 핵심 옵션 — 제출처 요구 기간이 빠짐없이 들어가게 지정(기간 밖 기록은 아예 표시되지 않음). 해외 제출용은 영문 여부를 신청 전에 확인. 우리나라 출입국 기록만 증명되며 상대국 기록은 해당국 이민당국에서 별도 발급',
+      '증명 기간이 핵심 옵션 — 제출처 요구 기간이 빠짐없이 들어가게 지정(기간 밖 기록은 아예 표시되지 않음). 서식에 한글과 영문이 함께 적혀 있어 영문본을 따로 고를 필요 없음. 우리나라 출입국 날짜만 나오며 상대국 기록은 해당국 이민당국에서 별도 발급',
   },
   {
     slug: 'four-major-insurance-history',
@@ -618,7 +618,7 @@ export const situations: Situation[] = [
     documents: [
       {
         slug: 'immigration-fact-certificate',
-        note: '한국 출입국 이력 제출 — 요구 기간이 빠짐없이 들어가게 기간 지정, 영문 여부 확인',
+        note: '한국 출입국 이력 제출 — 요구 기간이 빠짐없이 들어가게 기간 지정',
         basedOn: ['immigration-fact-certificate'],
       },
       {

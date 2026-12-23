@@ -49,8 +49,9 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '도로교통공단 안전운전통합민원 (safedriving.or.kr)', url: 'https://www.safedriving.or.kr' },
   ],
   'immigration-fact-certificate': [
-    { label: '정부24 출입국사실증명 발급 (gov.kr)', url: 'https://www.gov.kr' },
-    { label: '출입국·외국인정책본부 민원신청 (immigration.go.kr)', url: 'https://www.immigration.go.kr' },
+    { label: '정부24 출입국에 관한 사실증명 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000024' },
+    { label: '국가법령정보센터 출입국관리법 시행규칙 (law.go.kr)', url: 'https://www.law.go.kr/법령/출입국관리법시행규칙' },
+    { label: '행정안전부 자녀 출입국 증명 온라인 대리 발급 안내 (korea.kr)', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773550' },
   ],
   'health-insurance-loss-date-delay': [
     { label: '찾기쉬운 생활법령정보 — 직장가입자 자격 상실 (easylaw.go.kr)', url: 'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1063&ccfNo=2&cciNo=1&cnpClsNo=2' },
