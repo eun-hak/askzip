@@ -68,6 +68,8 @@ export const articleSources: Record<string, ArticleSource[]> = {
   // ── 세금·납부 ───────────────────────────────────────────────────
   'car-tax-annual-prepay': [
     { label: '위택스 자동차세 연납 신청 (wetax.go.kr)', url: 'https://www.wetax.go.kr' },
+    { label: '서울시 자동차세 연세액 신고납부 안내 (seoul.go.kr)', url: 'https://mediahub.seoul.go.kr/archives/2016810' },
+    { label: '국가법령정보센터 지방세법 시행령 제125조 (law.go.kr)', url: 'https://www.law.go.kr/법령/지방세법시행령/제125조' },
   ],
   'property-tax-payment': [
     { label: '위택스 재산세 납부 (wetax.go.kr)', url: 'https://www.wetax.go.kr' },
@@ -77,6 +79,8 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'year-end-tax-settlement': [
     { label: '국세청 홈택스 연말정산 간소화 (hometax.go.kr)', url: 'https://www.hometax.go.kr' },
+    { label: '국세청 2026년 귀속 연말정산 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&bbsId=1028&nttSn=1356780' },
+    { label: '국세청 간소화 자료 일괄제공 서비스 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&bbsId=1028&nttSn=1356610' },
   ],
   'acquisition-tax': [
     { label: '위택스 취득세 신고·납부 (wetax.go.kr)', url: 'https://www.wetax.go.kr' },
@@ -98,9 +102,13 @@ export const articleSources: Record<string, ArticleSource[]> = {
   // ── 생활지원금 ──────────────────────────────────────────────────
   'earned-income-credit': [
     { label: '국세청 홈택스 근로장려금 신청 (hometax.go.kr)', url: 'https://www.hometax.go.kr' },
+    { label: '국세청 장려금 심사 및 지급 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2453&cntntsId=7784' },
+    { label: '국가법령정보센터 조세특례제한법 (law.go.kr)', url: 'https://www.law.go.kr/법령/조세특례제한법' },
   ],
   'child-tax-credit': [
     { label: '국세청 홈택스 자녀장려금 신청 (hometax.go.kr)', url: 'https://www.hometax.go.kr' },
+    { label: '국세청 장려금 신청자격 안내 (nts.go.kr)', url: 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2451&cntntsId=7782' },
+    { label: '국가법령정보센터 조세특례제한법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/조세특례제한법시행령' },
   ],
   'unemployment-benefit': [
     { label: '고용24 실업급여 신청 (work24.go.kr)', url: 'https://www.work24.go.kr' },
@@ -138,6 +146,8 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'traffic-fine-check': [
     { label: '경찰청 교통민원24 과태료 조회 (efine.go.kr)', url: 'https://www.efine.go.kr' },
+    { label: '국가법령정보센터 질서위반행위규제법 (law.go.kr)', url: 'https://www.law.go.kr/법령/질서위반행위규제법' },
+    { label: '국가법령정보센터 도로교통법 (law.go.kr)', url: 'https://www.law.go.kr/법령/도로교통법' },
   ],
   'car-inspection-check': [
     { label: '한국교통안전공단 자동차검사 안내 (kotsa.or.kr)', url: 'https://www.kotsa.or.kr' },
@@ -205,6 +215,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   'car-transfer-seller-proxy': [
     { label: '찾기쉬운 생활법령정보 자동차 이전등록 (easylaw.go.kr)', url: 'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=675&ccfNo=1&cciNo=2&cnpClsNo=3' },
     { label: '정부24 자동차 이전등록 신청 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?HighCtgCD=A09006&CappBizCD=15000000370' },
+    { label: '국가법령정보센터 지방세법 제130조 (law.go.kr)', url: 'https://www.law.go.kr/법령/지방세법/제130조' },
   ],
   'school-entry-notice': [
     { label: '정부24 취학통지서 온라인 신청·발급 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/134200005008' },
