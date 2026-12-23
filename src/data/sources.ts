@@ -250,7 +250,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'basic-pension-history-management': [
     { label: '정책브리핑 기초연금 신청간주 제도 시행 (korea.kr)', url: 'https://www.korea.kr/multi/visualNewsView.do?newsId=148969138' },
-    { label: '보건복지부 2026년 기초연금 선정기준액 (mohw.go.kr)', url: 'https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1488478&mid=a10503010100' },
+    { label: '보건복지부 2026년 기초연금 선정기준액 (mohw.go.kr)', url: 'https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1488478' },
     { label: '보건복지부 기초연금 온라인 신청 개선 안내 (kdi.re.kr)', url: 'https://eiec.kdi.re.kr/policy/materialView.do?num=288747' },
     { label: '보건복지부 2026년 기초연금 사업안내 개정본 PDF — 경상남도 게시 (gyeongnam.go.kr)', url: 'https://welfare.gyeongnam.go.kr/board/atchDown.do?no=318' },
     { label: '사회보장정보시스템 수급희망 이력관리제 (ssis.or.kr)', url: 'https://www.ssis.or.kr/lay1/bbs/S1T67C101/B/101/view.do?article_seq=115442' },
@@ -318,6 +318,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   'energy-voucher-overlap': [
     { label: '에너지바우처 지원 안내 (energyv.or.kr)', url: 'https://www.energyv.or.kr/info/support_info.do' },
     { label: '연탄전환 에너지바우처 안내 (energyv.or.kr)', url: 'https://www.energyv.or.kr/info/coal_support_info.do' },
+    { label: '연탄전환 에너지바우처 신청안내 (energyv.or.kr)', url: 'https://www.energyv.or.kr/info/coal_apl_info.do' },
     { label: '등유바우처 안내 — 2024년도 신청 종료 (energyv.or.kr)', url: 'https://www.energyv.or.kr/info/heato_info.do' },
     { label: '정부24 연탄쿠폰 신청 안내 — 금액은 2025년 기준 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/145000000111' },
     { label: '국가법령정보센터 에너지법 (law.go.kr)', url: 'https://www.law.go.kr/법령/에너지법' },
@@ -326,6 +327,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
     { label: '부동산거래관리시스템 주택임대차계약신고 (rtms.molit.go.kr)', url: 'https://rtms.molit.go.kr/main/serviceInfo.do' },
     { label: '찾기쉬운 생활법령정보 주택 임대차 계약 신고제 (easylaw.go.kr)', url: 'https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=629&csmfldClsfSeq=3&itrfldNo=2&itritmNo=2&itrrlNo=5' },
     { label: '국가법령정보센터 부동산 거래신고 등에 관한 법률 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/부동산거래신고등에관한법률시행령' },
+    { label: '국가법령정보센터 전남광주통합특별시 설치를 위한 특별법 (law.go.kr)', url: 'https://www.law.go.kr/법령/전남광주통합특별시설치를위한특별법' },
   ],
   'utility-discount-reapply': [
     { label: '한국전력공사 복지할인 안내 (kepco.co.kr)', url: 'https://online.kepco.co.kr/MIM021D00' },

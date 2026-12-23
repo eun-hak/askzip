@@ -4,7 +4,7 @@ export const nationalPensionHistory: Article = {
   slug: 'national-pension-history',
   title: '국민연금 납부내역 조회 및 예상 수령액 확인 방법',
   description:
-    '국민연금공단 내 연금 알아보기 서비스로 납부 이력, 가입 기간, 예상 수령액을 확인하는 방법과 함께 납부 예외·추납 개념, 이직 공백기 내역을 읽는 법까지 안내합니다.',
+    '국민연금공단의 "내 국민연금 알아보기"로 납부 이력, 가입 기간, 예상 수령액을 확인하는 방법과 함께 납부 예외·추납 개념, 이직 공백기 내역을 읽는 법까지 안내합니다.',
   category: 'inquiry-service',
   tags: ['국민연금', '납부내역', '노후준비'],
   publishedAt: '2026-06-16',
@@ -20,7 +20,7 @@ export const nationalPensionHistory: Article = {
   ],
   summary: [
     { label: '조회 기관', value: '국민연금공단' },
-    { label: '사이트', value: 'nps.or.kr → 내 연금 알아보기' },
+    { label: '사이트', value: 'nps.or.kr → 내 국민연금 알아보기' },
     { label: '조회 항목', value: '납부 이력, 가입 기간, 예상 수령액' },
     { label: '수수료', value: '무료' },
   ],
@@ -32,7 +32,7 @@ export const nationalPensionHistory: Article = {
     },
     {
       type: 'paragraph',
-      text: '국민연금공단 홈페이지의 "내 연금 알아보기" 서비스를 통해 다음 정보를 확인할 수 있습니다.',
+      text: '국민연금공단 홈페이지의 "내 국민연금 알아보기" 서비스를 통해 다음 정보를 확인할 수 있습니다.',
     },
     {
       type: 'table',
@@ -64,8 +64,8 @@ export const nationalPensionHistory: Article = {
         },
         {
           step: 2,
-          title: '내 연금 알아보기 선택',
-          description: '메인 화면에서 [내 연금 알아보기]를 클릭합니다.',
+          title: '내 국민연금 알아보기 선택',
+          description: '메인 화면에서 [내 국민연금 알아보기]를 클릭합니다.',
         },
         {
           step: 3,
