@@ -112,25 +112,35 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'unemployment-benefit': [
     { label: '고용24 실업급여 신청 (work24.go.kr)', url: 'https://www.work24.go.kr' },
-    { label: '고용보험 수급 안내 (ei.go.kr)', url: 'https://www.ei.go.kr' },
+    { label: '국가법령정보센터 고용보험법 (law.go.kr)', url: 'https://www.law.go.kr/법령/고용보험법' },
+    { label: '고용노동부 고용보험법 시행령 개정안 입법예고 (moel.go.kr)', url: 'https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20260900700' },
   ],
   'basic-pension': [
     { label: '복지로 기초연금 신청 (bokjiro.go.kr)', url: 'https://www.bokjiro.go.kr' },
     { label: '국민연금공단 기초연금 안내 (nps.or.kr)', url: 'https://www.nps.or.kr' },
+    { label: '국가법령정보센터 기초연금법 (law.go.kr)', url: 'https://www.law.go.kr/법령/기초연금법' },
   ],
   'national-employment-support': [
     { label: '고용24 국민취업지원제도 신청 (work24.go.kr)', url: 'https://www.work24.go.kr' },
+    { label: '고용노동부 2027년 구직촉진수당 인상 (moel.go.kr)', url: 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20433' },
+    { label: '고용노동부 청년 첫취업지원제도 안내 (moel.go.kr)', url: 'https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20261000161' },
+    { label: '국가법령정보센터 구직자취업촉진법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/구직자취업촉진및생활안정지원에관한법률시행령' },
   ],
   'energy-voucher': [
-    { label: '에너지바우처 공식 사이트 (energyvoucher.go.kr)', url: 'https://www.energyvoucher.go.kr' },
+    { label: '에너지바우처 지원 안내 (energyv.or.kr)', url: 'https://www.energyv.or.kr/info/support_info.do' },
+    { label: '정책브리핑 겨울철 에너지바우처 지원 (korea.kr)', url: 'https://www.korea.kr/news/policyNewsView.do?newsId=148975389' },
     { label: '복지로 에너지바우처 신청 (bokjiro.go.kr)', url: 'https://www.bokjiro.go.kr' },
   ],
   'national-scholarship': [
     { label: '한국장학재단 국가장학금 신청 (kosaf.go.kr)', url: 'https://www.kosaf.go.kr' },
+    { label: '한국장학재단 2027년 1학기 1차 신청 안내 (kosaf.go.kr)', url: 'https://www.kosaf.go.kr/ko/notice.do?mode=view&seqNo=21508' },
+    { label: '한국장학재단 2027년 지원구간·지원 단가 (kosaf.go.kr)', url: 'https://www.kosaf.go.kr/ko/notice.do?mode=view&seqNo=21553' },
   ],
   'emergency-welfare-support': [
     { label: '복지로 긴급복지지원 안내 (bokjiro.go.kr)', url: 'https://www.bokjiro.go.kr' },
     { label: '보건복지상담센터 129 (129.go.kr)', url: 'https://www.129.go.kr' },
+    { label: '국가법령정보센터 긴급지원지원금액 고시 (law.go.kr)', url: 'https://www.law.go.kr/행정규칙/긴급지원지원금액및재산의합계액기준' },
+    { label: '국가법령정보센터 긴급복지지원법 (law.go.kr)', url: 'https://www.law.go.kr/법령/긴급복지지원법' },
   ],
 
   // ── 조회서비스 ──────────────────────────────────────────────────
@@ -192,6 +202,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   'seizure-protected-account': [
     { label: '찾기쉬운 생활법령정보 — 압류방지 전용통장 (easylaw.go.kr)', url: 'https://www.easylaw.go.kr/CSP/OnhunqueansInfoRetrieve.laf?onhunqnaAstSeq=97&onhunqueSeq=5742' },
     { label: '법무부 생계비계좌 안내 (moj.go.kr)', url: 'https://www.moj.go.kr/bbs/moj/189/603060/artclView.do' },
+    { label: '법무부 생계비계좌 초과분 분리송금 (moj.go.kr)', url: 'https://www.moj.go.kr/bbs/moj/182/611141/artclView.do' },
     { label: '국민연금공단 안심통장 (nps.or.kr)', url: 'https://www.nps.or.kr' },
   ],
   'deceased-family-affairs': [
@@ -201,6 +212,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'voluntary-continuous-insurance': [
     { label: '국민건강보험 임의계속가입 안내 (nhis.or.kr)', url: 'https://www.nhis.or.kr' },
+    { label: '국가법령정보센터 국민건강보험법 시행령 (law.go.kr)', url: 'https://www.law.go.kr/법령/국민건강보험법시행령' },
     { label: '찾기쉬운 생활법령정보 — 실업자의 직장가입자 자격 유지 (easylaw.go.kr)', url: 'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1063&ccfNo=2&cciNo=1&cnpClsNo=3' },
   ],
   'minor-child-documents': [
@@ -219,6 +231,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'school-entry-notice': [
     { label: '정부24 취학통지서 온라인 신청·발급 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/134200005008' },
+    { label: '정책브리핑 2027학년도 취학통지 안내 (korea.kr)', url: 'https://www.korea.kr/multi/visualNewsView.do?newsId=148975545' },
     { label: '학구도안내서비스 초등학교 취학 사무 절차 (schoolzone.emac.kr)', url: 'https://schoolzone.emac.kr/institution/procedures.do' },
   ],
   'residence-unknown-registration': [
@@ -228,10 +241,11 @@ export const articleSources: Record<string, ArticleSource[]> = {
   'unemployment-pension-credit': [
     { label: '국민연금공단 실업크레딧 신청 (nps.or.kr)', url: 'https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN24001073' },
     { label: '정부24 실업크레딧 지원 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/B55201500004' },
+    { label: '국민연금공단 실업크레딧 부담액 안내 (npsonair.kr)', url: 'https://www.npsonair.kr/advantages/detail.html?strIdx=4033' },
   ],
   'energy-voucher-overlap': [
     { label: '에너지바우처 지원 안내 (energyv.or.kr)', url: 'https://www.energyv.or.kr/info/support_info.do' },
-    { label: '등유바우처 사용안내 (energyv.or.kr)', url: 'https://www.energyv.or.kr/info/heato_info.do' },
+    { label: '등유바우처 안내 — 2024년도 신청 종료 (energyv.or.kr)', url: 'https://www.energyv.or.kr/info/heato_info.do' },
     { label: '정부24 연탄쿠폰 (gov.kr)', url: 'https://www.gov.kr/portal/service/serviceInfo/145000000111' },
   ],
   'lease-report-fixed-date': [
