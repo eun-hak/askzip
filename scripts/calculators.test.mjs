@@ -110,6 +110,16 @@ test('자동차세: 6·9월 연납은 하반기분 세액으로 공제한다', (
   assert.equal(result('sep').prepayDiscount, 5_525);
 });
 
+test('자동차세: 9월에는 하반기분만 낸다', () => {
+  const result = (prepayMonth) =>
+    calcCarTax({ cc: 1598, taxYear: 2027, registeredYear: 2026, registeredHalf: 'first', prepayMonth });
+  // 연세액 290,836원 = 상반기분 145,418원 + 하반기분 145,418원
+  assert.equal(result('sep').firstHalfTotal, 145_418);
+  assert.equal(result('sep').prepayTotal, 141_783); // 145,418 - 3,635
+  assert.equal(result('jun').prepayTotal, 283_566); // 290,836 - 7,270
+  assert.equal(result('jan').prepayTotal, 277_530); // 290,836 - 13,306
+});
+
 test('자동차세: 전기차는 차령 경감이 없다', () => {
   const result = calcCarTax({
     cc: 0,
@@ -136,6 +146,13 @@ test('근로장려금: 구간별 산정액', () => {
   assert.equal(amount('income-2027', 'singleIncome', 3200), 67.4); // 310 - 1800 × 310/2300
   assert.equal(amount('income-2027', 'dualIncome', 1750), 360);
   assert.equal(amount('income-2027', 'dualIncome', 4400), 84.7); // 360 - 2600 × 360/3400
+});
+
+test('근로장려금: 맞벌이는 합산 600만원부터', () => {
+  const run = (totalSalary) =>
+    calcEitc({ period: eitc('income-2026'), household: 'dualIncome', totalSalary, assets: 0 });
+  assert.deepEqual([run(599).zone, run(599).finalAmount], ['notDual', 0]);
+  assert.deepEqual([run(600).zone, run(600).finalAmount], ['rise', 247.5]); // 330 × 600/800
 });
 
 test('근로장려금: 재산 감액과 소액 규칙', () => {

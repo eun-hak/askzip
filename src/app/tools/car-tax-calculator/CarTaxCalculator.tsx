@@ -165,8 +165,13 @@ export default function CarTaxCalculator({ initialDate }: { initialDate: string 
           <Row label={`${taxYear}년 연세액 합계`} value={`${formatKrw(result.yearlyTotal)}원`} />
           <div className="w-full h-px bg-border-light my-1" />
           <Row label="연납 공제액" value={`-${formatKrw(result.prepayDiscount)}원`} accent />
+          {prepayMonth === 'sep' && (
+            <Row label="6월에 내는 상반기분" value={`${formatKrw(result.firstHalfTotal)}원`} />
+          )}
           <div className="flex items-baseline justify-between">
-            <span className="text-primary text-[15px] font-semibold">연납 시 납부액</span>
+            <span className="text-primary text-[15px] font-semibold">
+              {prepayMonth === 'sep' ? '9월에 낼 하반기분' : '연납 시 납부액'}
+            </span>
             <span className="text-accent text-[22px] font-bold">
               {formatKrw(result.prepayTotal)}원
             </span>

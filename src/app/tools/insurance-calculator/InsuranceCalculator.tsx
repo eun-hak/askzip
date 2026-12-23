@@ -33,9 +33,9 @@ export default function InsuranceCalculator({ initialDate }: { initialDate: stri
             placeholder="예: 3000000"
             className="h-11 px-3 rounded-lg border border-site-border bg-site-white text-primary text-[15px] focus:outline-none focus:border-accent"
           />
-          {salaryNum > 0 && (
-            <span className="text-muted text-[12px]">{formatKrw(salaryNum)}원</span>
-          )}
+          <span className="text-muted text-[12px] leading-[1.7]">
+            {salaryNum > 0 && `${formatKrw(salaryNum)}원. `}식대 등 비과세 수당은 빼고 입력하세요.
+          </span>
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="text-secondary text-[13px] font-medium">어느 때 월급인가요</span>
@@ -89,7 +89,9 @@ export default function InsuranceCalculator({ initialDate }: { initialDate: stri
       <p className="text-muted text-[12px] leading-[1.7]">
         근로자 부담분 기준 참고용 추정치입니다. 소득세·지방소득세는 포함되지 않으며, 국민연금은
         기준소득월액 상·하한({period.pensionMinBase / 10000}만~{period.pensionMaxBase / 10000}
-        만원)이 적용됩니다. 실제 공제액은 보수월액 산정 방식과 정산에 따라 달라질 수 있습니다.
+        만원)이 적용됩니다. 건강보험료의 상한·하한은 반영하지 않으며, 2026년 기준으로 월급이 약
+        28만원보다 적거나 약 1억 2,772만원보다 많을 때만 차이가 납니다. 실제 공제액은 보수월액 산정
+        방식과 정산에 따라 달라질 수 있습니다.
       </p>
     </div>
   );

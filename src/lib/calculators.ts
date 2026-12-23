@@ -73,7 +73,9 @@ export interface CarTaxResult {
   reductionPercent: { first: number; second: number };
   /** 연납 공제액 */
   prepayDiscount: number;
-  /** 연납 시 납부액 */
+  /** 상반기분 (지방교육세 포함) */
+  firstHalfTotal: number;
+  /** 연납하는 달에 내는 금액. 9월에는 하반기분만 낸다 (상반기분은 6월에 고지된다) */
   prepayTotal: number;
 }
 
@@ -115,6 +117,8 @@ export function calcCarTax(params: {
     sep: (secondHalfTotal * 92) / 184, // 10월 1일 ~ 12월 31일
   };
   const prepayDiscount = Math.floor((discountBase[prepayMonth] * PREPAY_RATE_PERCENT) / 100);
+  const firstHalfTotal = yearlyTotal - Math.floor(secondHalfTotal);
+  const dueBeforeDiscount = prepayMonth === 'sep' ? yearlyTotal - firstHalfTotal : yearlyTotal;
 
   return {
     baseTax,
@@ -122,7 +126,8 @@ export function calcCarTax(params: {
     yearlyTotal,
     reductionPercent,
     prepayDiscount,
-    prepayTotal: yearlyTotal - prepayDiscount,
+    firstHalfTotal,
+    prepayTotal: dueBeforeDiscount - prepayDiscount,
   };
 }
 
@@ -142,7 +147,7 @@ export interface EitcPeriod {
   id: string;
   /** 어느 신청에 쓰는 기준인지 */
   label: string;
-  /** 재산 기준일 */
+  /** 재산 기준일 (5월 정기 신청과 최종 정산). 3·9월 반기 신청은 그 전해 6월 1일로 먼저 판정한다 */
   assetDate: string;
   brackets: Record<HouseholdType, EitcBracket>;
 }
@@ -175,13 +180,16 @@ export const EITC_PERIODS: EitcPeriod[] = [
 export const EITC_ASSET_HALF = 17_000; // 만원
 export const EITC_ASSET_LIMIT = 24_000; // 만원
 
+/** 맞벌이는 부부가 각각 300만원 이상이어야 하므로 합산이 600만원보다 적을 수 없다 (제100조의3 제5항 제3호) */
+export const EITC_DUAL_MIN = 600; // 만원
+
 export interface EitcResult {
   /** 산정액 (만원, 재산 감액 반영 전) */
   baseAmount: number;
   /** 재산 감액과 소액 규칙까지 반영한 예상액 (만원) */
   finalAmount: number;
-  /** 어떤 구간인지: rise | flat | phaseOut | over */
-  zone: 'rise' | 'flat' | 'phaseOut' | 'over';
+  /** 어떤 구간인지. notDual은 맞벌이를 골랐지만 합산이 600만원 미만인 경우 */
+  zone: 'rise' | 'flat' | 'phaseOut' | 'over' | 'notDual';
   /** 재산 50% 감액 적용 여부 */
   assetHalved: boolean;
   /** 재산 초과로 지급 제외 여부 */
@@ -201,9 +209,10 @@ export function calcEitc(params: {
 
   let baseAmount = 0;
   let zone: EitcResult['zone'];
-  if (totalSalary >= b.phaseOutEnd) {
+  if (household === 'dualIncome' && totalSalary < EITC_DUAL_MIN) {
+    zone = 'notDual';
+  } else if (totalSalary >= b.phaseOutEnd) {
     zone = 'over';
-    baseAmount = 0;
   } else if (totalSalary < b.riseEnd) {
     zone = 'rise';
     baseAmount = (totalSalary / b.riseEnd) * b.maxAmount;
