@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumb from '@/components/ui/Breadcrumb';
 import SeveranceCalculator from './SeveranceCalculator';
+import { todayInSeoul } from '@/lib/calculators';
 
 export const metadata: Metadata = {
   title: '퇴직금 계산기 (평균임금·상여금·연차수당 반영)',
@@ -26,7 +27,7 @@ export default function SeveranceCalculatorPage() {
           </p>
         </div>
 
-        <SeveranceCalculator />
+        <SeveranceCalculator initialDate={todayInSeoul()} />
 
         <div className="bg-surface border border-site-border rounded-lg px-4 py-3 flex flex-col gap-1.5">
           <p className="text-secondary text-[13px] font-semibold">계산 기준 (근로자퇴직급여 보장법)</p>
@@ -34,7 +35,7 @@ export default function SeveranceCalculatorPage() {
             {[
               '1일 평균임금 = (퇴직 전 3개월 임금총액 + 연간 상여금 × 3/12 + 전년도 연차수당 × 3/12) ÷ 3개월 총일수',
               '퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365) — 계속근로 1년 이상부터 지급',
-              '퇴직일은 마지막 근무일의 다음 날 기준 (고용노동부 방식과 동일)',
+              '퇴직일은 마지막 근무일의 다음 날 기준. 참고용이며 최종 금액은 고용노동부 퇴직금 계산기로 확인',
               '3개월 임금총액에는 기본급·고정수당·연장수당 포함, 출장비 등 실비변상·경조사비는 제외',
             ].map((t, i) => (
               <li key={i} className="text-muted text-[12px] leading-[1.7]">

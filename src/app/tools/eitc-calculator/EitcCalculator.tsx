@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { calcEitc, EITC_BRACKETS, type HouseholdType } from '@/lib/calculators';
+import { calcEitc, EITC_PERIODS, type HouseholdType } from '@/lib/calculators';
 
 const HOUSEHOLD_LABELS: Record<HouseholdType, string> = {
   single: '단독 가구',
@@ -17,17 +17,34 @@ const ZONE_LABELS: Record<string, string> = {
 };
 
 export default function EitcCalculator() {
+  const [periodId, setPeriodId] = useState(EITC_PERIODS[0].id);
   const [household, setHousehold] = useState<HouseholdType>('single');
   const [salary, setSalary] = useState('1500');
   const [assets, setAssets] = useState('10000');
 
   const salaryNum = Number(salary.replace(/[^0-9]/g, '')) || 0;
   const assetsNum = Number(assets.replace(/[^0-9]/g, '')) || 0;
-  const result = calcEitc({ household, totalSalary: salaryNum, assets: assetsNum });
-  const bracket = EITC_BRACKETS[household];
+  const period = EITC_PERIODS.find((p) => p.id === periodId) ?? EITC_PERIODS[0];
+  const result = calcEitc({ period, household, totalSalary: salaryNum, assets: assetsNum });
+  const bracket = period.brackets[household];
 
   return (
     <div className="bg-surface border border-site-border rounded-xl p-5 md:p-6 flex flex-col gap-5">
+      <label className="flex flex-col gap-1.5">
+        <span className="text-secondary text-[13px] font-medium">어느 해 소득으로 신청하나요</span>
+        <select
+          value={period.id}
+          onChange={(e) => setPeriodId(e.target.value)}
+          className="h-11 px-3 rounded-lg border border-site-border bg-site-white text-primary text-[15px] focus:outline-none focus:border-accent"
+        >
+          {EITC_PERIODS.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.label}
+            </option>
+          ))}
+        </select>
+      </label>
+
       <div className="flex flex-col gap-1.5">
         <span className="text-secondary text-[13px] font-medium">가구 유형</span>
         <div className="grid grid-cols-3 gap-2">
@@ -67,7 +84,7 @@ export default function EitcCalculator() {
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="text-secondary text-[13px] font-medium">
-            가구원 재산 합계 (만원)
+            가구원 재산 합계 (만원, {period.assetDate} 기준)
           </span>
           <input
             type="text"
@@ -81,9 +98,11 @@ export default function EitcCalculator() {
       </div>
 
       <div className="bg-site-white border border-site-border rounded-lg p-5 flex flex-col gap-2.5">
-        <div className="flex items-baseline justify-between">
-          <span className="text-secondary text-[14px]">적용 구간</span>
-          <span className="text-primary text-[14px] font-medium">{ZONE_LABELS[result.zone]}</span>
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="text-secondary text-[14px] shrink-0">적용 구간</span>
+          <span className="text-primary text-[14px] font-medium text-right">
+            {ZONE_LABELS[result.zone]}
+          </span>
         </div>
         <div className="flex items-baseline justify-between">
           <span className="text-secondary text-[14px]">산정액</span>
@@ -99,6 +118,16 @@ export default function EitcCalculator() {
         {result.assetExcluded && (
           <p className="text-[13px] text-secondary bg-surface rounded px-3 py-2">
             재산 2억 4,000만원 이상 → 지급 대상에서 <strong>제외</strong>됩니다.
+          </p>
+        )}
+        {result.smallAmountRule === 'raised' && (
+          <p className="text-[13px] text-secondary bg-surface rounded px-3 py-2">
+            계산한 금액이 적어 <strong>{result.finalAmount}만원으로 올려</strong> 지급되는 구간입니다.
+          </p>
+        )}
+        {result.smallAmountRule === 'dropped' && (
+          <p className="text-[13px] text-secondary bg-surface rounded px-3 py-2">
+            계산한 금액이 1만 5천원 미만이면 <strong>지급되지 않습니다</strong>.
           </p>
         )}
         <div className="w-full h-px bg-border-light my-1" />

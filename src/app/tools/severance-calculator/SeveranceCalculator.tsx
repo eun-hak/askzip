@@ -2,13 +2,18 @@
 
 import { useState } from 'react';
 import { calcSeverance, formatKrw } from '@/lib/calculators';
+import { useToday } from '@/lib/use-today';
 
-export default function SeveranceCalculator() {
+export default function SeveranceCalculator({ initialDate }: { initialDate: string }) {
+  const today = useToday(initialDate);
   const [joinDate, setJoinDate] = useState('2024-01-02');
-  const [leaveDate, setLeaveDate] = useState('2026-08-01');
+  const [leaveDateInput, setLeaveDate] = useState<string | null>(null);
   const [wages, setWages] = useState('9000000');
   const [bonus, setBonus] = useState('');
   const [leavePay, setLeavePay] = useState('');
+
+  // 고르기 전에는 오늘 퇴직하는 것으로 계산한다.
+  const leaveDate = leaveDateInput ?? today;
 
   const num = (v: string) => Number(v.replace(/[^0-9]/g, '')) || 0;
   const result = calcSeverance({

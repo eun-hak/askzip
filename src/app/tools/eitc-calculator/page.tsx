@@ -1,14 +1,31 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumb from '@/components/ui/Breadcrumb';
+import ArticleTable from '@/components/article/ArticleTable';
+import { EITC_PERIODS, type HouseholdType } from '@/lib/calculators';
 import EitcCalculator from './EitcCalculator';
 
 export const metadata: Metadata = {
-  title: '근로장려금 모의계산기 (2026년 기준)',
+  title: '근로장려금 모의계산기 (2027년 신청 기준)',
   description:
-    '가구 유형과 연간 총급여, 재산을 입력하면 2026년 근로장려금 예상 지급액을 계산합니다. 점증·평탄·점감 구간과 재산 감액(1.7억 50%, 2.4억 제외)까지 반영합니다.',
+    '가구 유형과 연간 총급여, 재산을 입력하면 2027년에 신청하는 근로장려금 예상 지급액을 계산합니다. 점증·평탄·점감 구간과 재산 감액(1.7억 50%, 2.4억 제외), 9월 신청부터 오르는 새 기준까지 반영합니다.',
   alternates: { canonical: '/tools/eitc-calculator' },
 };
+
+const householdRows: [string, HouseholdType][] = [
+  ['단독', 'single'],
+  ['홑벌이', 'singleIncome'],
+  ['맞벌이', 'dualIncome'],
+];
+
+/** 기준 표도 계산에 쓰는 값에서 읽는다 */
+const criteriaRows: string[][] = householdRows.map(([label, key]) => [
+  label,
+  ...EITC_PERIODS.map((p) => {
+    const b = p.brackets[key];
+    return `${b.phaseOutEnd.toLocaleString('ko-KR')}만원 미만, 최대 ${b.maxAmount}만원`;
+  }),
+]);
 
 export default function EitcCalculatorPage() {
   return (
@@ -28,14 +45,20 @@ export default function EitcCalculatorPage() {
 
         <EitcCalculator />
 
-        <div className="bg-surface border border-site-border rounded-lg px-4 py-3 flex flex-col gap-1.5">
-          <p className="text-secondary text-[13px] font-semibold">계산 기준 (2026년 신청 = 2025년 귀속 소득)</p>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-secondary text-[15px] font-semibold">계산 기준</h2>
+          <ArticleTable
+            headers={['가구', '2026년 소득', '2027년 소득']}
+            rows={criteriaRows}
+          />
           <ul className="flex flex-col gap-1">
             {[
-              '단독 가구: 총소득 2,200만원 미만, 최대 165만원 (점증 ~400만 / 평탄 ~900만 / 점감 ~2,200만)',
-              '홑벌이 가구: 3,200만원 미만, 최대 285만원 (점증 ~700만 / 평탄 ~1,400만 / 점감 ~3,200만)',
-              '맞벌이 가구: 4,400만원 미만, 최대 330만원 (2026년 상향 반영, 점증 ~800만 / 평탄 ~1,700만 / 점감 ~4,400만)',
-              '재산: 2025-06-01 기준 1.7억원 이상 50% 감액, 2.4억원 이상 지급 제외 (부채 차감 없음)',
+              '신청 시기: 2026년 소득은 2027년 3월·5월에, 2027년 소득은 2027년 9월과 2028년 3월·5월에 신청',
+              '최대 금액을 받는 구간(2026년 소득): 단독 400만~900만원, 홑벌이 700만~1,400만원, 맞벌이 800만~1,700만원. 2027년 소득은 맞벌이만 1,800만원까지로 늘어남',
+              '재산: 1.7억원 이상이면 50% 감액, 2.4억원 이상이면 지급 제외 (부채 차감 없음). 2026년 소득분은 2026년 6월 1일 재산으로 판단',
+              '적은 금액: 계산한 금액이 1만 5천원 미만이면 지급 없음. 점증 구간의 10만원 미만은 10만원, 점감 구간의 3만원 미만은 3만원으로 올려 지급',
+              '5월 정기 신청을 놓치고 기한 후에 신청하면 계산한 금액의 95%만 지급',
+              '9월 신청(상반기 소득분)은 한 해 예상액의 35%를 먼저 받고 나머지는 다음 해에 정산',
             ].map((t, i) => (
               <li key={i} className="text-muted text-[12px] leading-[1.7]">
                 · {t}

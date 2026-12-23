@@ -6,7 +6,7 @@ import { TOOLS } from '@/lib/tools-list';
 export const metadata: Metadata = {
   title: '생활 행정 계산기',
   description:
-    '자동차세 연납 공제액, 근로장려금 예상 지급액, 4대보험 공제액, 퇴직금을 바로 계산해 볼 수 있는 무료 계산기 모음입니다. 2026년 요율 기준.',
+    '자동차세 연납 공제액, 근로장려금 예상 지급액, 4대보험 공제액, 퇴직금을 바로 계산해 볼 수 있는 무료 계산기 모음입니다.',
   alternates: { canonical: '/tools' },
 };
 
@@ -21,8 +21,8 @@ export default function ToolsPage() {
         <div className="flex flex-col gap-2">
           <h1 className="text-primary text-[24px] font-bold">생활 행정 계산기</h1>
           <p className="text-secondary text-[14px] leading-[1.8]">
-            신청 전에 금액부터 확인하고 싶을 때 쓰는 계산기 모음입니다. 모든 계산기는 2026년
-            요율·산식 기준이며, 각 페이지에 계산 근거를 함께 표기합니다.
+            신청 전에 금액부터 확인하고 싶을 때 쓰는 계산기 모음입니다. 해가 바뀌면 기준이 달라지는
+            계산기는 적용 시기를 골라 계산할 수 있고, 각 페이지에 계산 근거를 함께 표기합니다.
           </p>
         </div>
 

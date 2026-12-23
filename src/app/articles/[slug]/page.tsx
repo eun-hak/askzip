@@ -29,7 +29,7 @@ const relatedTools: Record<string, { href: string; label: string; description: s
   'car-tax-annual-prepay': {
     href: '/tools/car-tax-calculator',
     label: '자동차세 연납 계산기',
-    description: '내 차 배기량·차령으로 연납 공제액을 바로 계산해 보세요.',
+    description: '내 차 배기량과 처음 등록한 시기로 연납 공제액을 바로 계산해 보세요.',
   },
   'earned-income-credit': {
     href: '/tools/eitc-calculator',
@@ -44,12 +44,12 @@ const relatedTools: Record<string, { href: string; label: string; description: s
   'four-major-insurance-history': {
     href: '/tools/insurance-calculator',
     label: '4대보험 계산기',
-    description: '내 월급에서 공제되는 4대보험료를 2026년 요율로 계산해 보세요.',
+    description: '내 월급에서 공제되는 4대보험료를 2026년·2027년 요율로 계산해 보세요.',
   },
   'national-pension-history': {
     href: '/tools/insurance-calculator',
     label: '4대보험 계산기',
-    description: '2026년 인상된 국민연금 보험료를 바로 계산해 보세요.',
+    description: '2026년과 2027년에 오르는 국민연금 보험료를 바로 계산해 보세요.',
   },
   'unemployment-benefit': {
     href: '/tools/severance-calculator',
