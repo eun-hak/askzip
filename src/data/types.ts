@@ -25,6 +25,8 @@ export interface Article {
   tags: string[];
   publishedAt: string;
   updatedAt: string;
+  /** 글 전체를 공식 자료와 다시 대조한 날. 실제로 대조했을 때만 적습니다 */
+  checkedAt?: string;
   readingTime: number;
   toc: { id: string; title: string }[];
   summary: { label: string; value: string }[];

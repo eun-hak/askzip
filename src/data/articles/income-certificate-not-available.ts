@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['소득금액증명', '신고내역없음', '발급시기'],
   publishedAt: '2026-07-20',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 5,
   toc: [
     { id: 'why', title: '왜 "신고내역 없음"이 뜨나' },

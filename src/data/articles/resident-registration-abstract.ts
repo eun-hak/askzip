@@ -9,6 +9,7 @@ export const residentRegistrationAbstract: Article = {
   tags: ['주민등록초본', '정부24', '민원서류'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 5,
   toc: [
     { id: 'what', title: '주민등록초본이란? (등본과 차이)' },

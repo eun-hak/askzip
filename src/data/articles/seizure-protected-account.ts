@@ -9,6 +9,7 @@ export const seizureProtectedAccount: Article = {
   tags: ['압류방지통장', '행복지킴이통장', '생계비계좌'],
   publishedAt: '2026-08-27',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'what', title: '압류방지통장은 어떤 구조인가' },

@@ -19,6 +19,7 @@ export const emergencyWelfareSupport: Article = {
   tags: ['긴급복지지원', '생계지원금', '위기가구'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 7,
   toc: [
     { id: 'what', title: '긴급복지지원이란?' },

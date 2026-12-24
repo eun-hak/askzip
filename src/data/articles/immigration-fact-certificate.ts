@@ -18,6 +18,7 @@ export const immigrationFactCertificate: Article = {
   tags: ['출입국사실증명', '정부24', '외국인등록사실증명'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 5,
   toc: [
     { id: 'what', title: '출입국 사실증명이란?' },

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Breadcrumb from '@/components/ui/Breadcrumb';
 import { Mail } from 'lucide-react';
-import { POLICY_DATE, SITE_DESCRIPTION, SITE_EMAIL, SITE_NAME } from '@/lib/site';
+import { PAGE_DATES, SITE_DESCRIPTION, SITE_EMAIL, SITE_NAME, koreanDate } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: '문의 및 운영 안내',
@@ -18,7 +18,7 @@ export default function ContactPage() {
         </div>
 
         <h1 className="text-primary text-[24px] font-bold">문의 및 운영 안내</h1>
-        <p className="text-muted text-[12px]">마지막 업데이트: {POLICY_DATE}</p>
+        <p className="text-muted text-[12px]">마지막 업데이트: {koreanDate(PAGE_DATES.contact.modified)}</p>
 
         {/* 운영 안내 박스 */}
         <div className="bg-info-bg border border-info-border rounded-lg p-4 flex flex-col gap-1.5">

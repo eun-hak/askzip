@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['건강보험', '임의계속가입', '보험료조정'],
   publishedAt: '2026-08-29',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 7,
   toc: [
     { id: 'why', title: '퇴사 후 보험료가 갑자기 오르는 구조' },

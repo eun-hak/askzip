@@ -296,7 +296,7 @@ export default async function ArticleDetailPage({ params }: Props) {
               <div className="mt-10">
                 <SourcesBox
                   sources={articleSources[article.slug]}
-                  verifiedAt={article.updatedAt}
+                  checkedAt={article.checkedAt}
                 />
               </div>
             )}

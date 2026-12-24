@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['국민취업지원제도', '구직촉진수당', '고용24'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 7,
   toc: [
     { id: 'what', title: '국민취업지원제도란?' },

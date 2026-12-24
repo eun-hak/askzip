@@ -9,6 +9,7 @@ export const fourMajorInsuranceHistory: Article = {
   tags: ['4대보험', '가입내역', '국민연금'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'what', title: '4대보험 가입내역 조회가 필요한 경우' },

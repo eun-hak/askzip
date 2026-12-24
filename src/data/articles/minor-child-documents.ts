@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['미성년자', '가족관계증명서', '기본증명서'],
   publishedAt: '2026-08-30',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 5,
   toc: [
     { id: 'which', title: '어떤 서류를 요구받았는지부터 구분' },

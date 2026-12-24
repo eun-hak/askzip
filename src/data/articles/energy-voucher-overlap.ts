@@ -9,6 +9,7 @@ export const energyVoucherOverlap: Article = {
   tags: ['에너지바우처', '연탄쿠폰', '등유바우처'],
   publishedAt: '2026-09-12',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'why', title: '왜 하나만 되나' },

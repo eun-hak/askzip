@@ -9,6 +9,7 @@ export const carTransferSellerProxy: Article = {
   tags: ['자동차 이전등록', '대위등록', '자동차관리법'],
   publishedAt: '2026-09-04',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'check', title: '먼저 등록원부부터 확인' },

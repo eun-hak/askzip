@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumb from '@/components/ui/Breadcrumb';
-import { POLICY_DATE, SITE_EMAIL, SITE_NAME, SITE_URL } from '@/lib/site';
+import { PAGE_DATES, SITE_EMAIL, SITE_NAME, SITE_URL, koreanDate } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: '이용약관',
@@ -19,7 +19,10 @@ export default function TermsPage() {
 
         <div className="flex flex-col gap-1">
           <h1 className="text-primary text-[24px] font-bold">이용약관</h1>
-          <p className="text-muted text-[12px]">시행일: {POLICY_DATE}</p>
+          <p className="text-muted text-[12px]">
+            시행일: {koreanDate(PAGE_DATES.terms.effective)} · 최종 수정:{' '}
+            {koreanDate(PAGE_DATES.terms.modified)}
+          </p>
         </div>
 
         <section className="flex flex-col gap-3">
@@ -65,8 +68,8 @@ export default function TermsPage() {
         <section className="flex flex-col gap-3">
           <h2 className="text-primary text-[17px] font-semibold">제4조 (정보의 정확성과 책임의 한계)</h2>
           <p className="text-secondary text-[14px] leading-[1.8]">
-            사이트는 공공기관 공식 자료를 기준으로 정보를 작성하고 주기적으로 갱신하기 위해
-            노력하지만, 정책·제도·수수료·절차는 예고 없이 변경될 수 있습니다. 게시된 정보의 완전성과
+            사이트는 공공기관 공식 자료를 기준으로 정보를 작성하지만, 정책·제도·수수료·절차는 예고
+            없이 변경될 수 있습니다. 게시된 정보의 완전성과
             최신성을 보증하지 않으며, 정보 이용으로 발생한 결과에 대한 법적 책임은 지지 않습니다.
           </p>
           <p className="text-secondary text-[14px] leading-[1.8]">

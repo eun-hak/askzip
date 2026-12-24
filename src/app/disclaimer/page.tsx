@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumb from '@/components/ui/Breadcrumb';
-import { POLICY_DATE, SITE_EMAIL, SITE_NAME } from '@/lib/site';
+import { PAGE_DATES, SITE_EMAIL, SITE_NAME, koreanDate } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: '면책조항',
@@ -19,7 +19,7 @@ export default function DisclaimerPage() {
 
         <div className="flex flex-col gap-1">
           <h1 className="text-primary text-[24px] font-bold">면책조항</h1>
-          <p className="text-muted text-[12px]">시행일: {POLICY_DATE}</p>
+          <p className="text-muted text-[12px]">시행일: {koreanDate(PAGE_DATES.disclaimer.effective)}</p>
         </div>
 
         <section className="flex flex-col gap-3">

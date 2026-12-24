@@ -1,9 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { categories } from '@/data/categories';
 import { articles } from '@/data/articles';
-import { SITE_URL } from '@/lib/site';
-
-const policyLastModified = new Date('2026-05-15');
+import { PAGE_DATES, SITE_URL } from '@/lib/site';
 
 function latestArticleModified(): Date {
   const timestamps = articles.map((a) => new Date(a.updatedAt).getTime());
@@ -22,31 +20,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/about`,
-      lastModified: policyLastModified,
+      lastModified: new Date(PAGE_DATES.about.modified),
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${SITE_URL}/privacy`,
-      lastModified: policyLastModified,
+      lastModified: new Date(PAGE_DATES.privacy.modified),
       changeFrequency: 'yearly',
       priority: 0.4,
     },
     {
       url: `${SITE_URL}/terms`,
-      lastModified: policyLastModified,
+      lastModified: new Date(PAGE_DATES.terms.modified),
       changeFrequency: 'yearly',
       priority: 0.4,
     },
     {
       url: `${SITE_URL}/disclaimer`,
-      lastModified: policyLastModified,
+      lastModified: new Date(PAGE_DATES.disclaimer.modified),
       changeFrequency: 'yearly',
       priority: 0.4,
     },
     {
       url: `${SITE_URL}/contact`,
-      lastModified: policyLastModified,
+      lastModified: new Date(PAGE_DATES.contact.modified),
       changeFrequency: 'monthly',
       priority: 0.5,
     },

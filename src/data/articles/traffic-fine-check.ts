@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['교통과태료', '범칙금', '이파인'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'diff', title: '범칙금과 과태료의 차이' },

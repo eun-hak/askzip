@@ -8,6 +8,7 @@ const article: Article = {
   tags: ['자동차세', '연납', '위택스'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 7,
   toc: [
     { id: 'what', title: '자동차세 연납이란?' },

@@ -19,6 +19,7 @@ export const yearEndTaxSettlement: Article = {
   tags: ['연말정산', '홈택스', '소득공제'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 7,
   toc: [
     { id: 'what', title: '연말정산 간소화란?' },

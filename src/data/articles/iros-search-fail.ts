@@ -9,6 +9,7 @@ export const irosSearchFail: Article = {
   tags: ['등기부등본', '인터넷등기소', '주소검색'],
   publishedAt: '2026-08-19',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'why', title: '검색이 안 되는 원인은 크게 세 갈래' },

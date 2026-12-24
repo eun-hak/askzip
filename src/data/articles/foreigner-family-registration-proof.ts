@@ -16,6 +16,7 @@ export const foreignerFamilyRegistrationProof: Article = {
   tags: ['외국인등록', '주민등록등본', '가족관계증명서'],
   publishedAt: '2026-07-14',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 8,
   toc: [
     { id: 'why', title: '왜 외국인 가족은 등본에 나오지 않나' },

@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['건강보험', '상실신고', '자격득실확인서'],
   publishedAt: '2026-07-14',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 7,
   toc: [
     { id: 'why', title: '왜 상실일이 안 뜨나: 신고 구조' },

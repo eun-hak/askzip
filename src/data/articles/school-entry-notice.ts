@@ -9,6 +9,7 @@ export const schoolEntryNotice: Article = {
   tags: ['취학통지서', '초등학교 입학', '취학유예'],
   publishedAt: '2026-09-06',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 5,
   toc: [
     { id: 'roster', title: '명부는 주민등록에서 시작한다' },

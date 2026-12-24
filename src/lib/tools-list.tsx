@@ -7,8 +7,8 @@ export interface ToolInfo {
   description: string;
 }
 
-/** 계산기 도구 목록 — 홈·/tools 인덱스에서 공용 */
-export const TOOLS: ToolInfo[] = [
+/** 요금·서류를 찾아보는 도구 */
+export const LOOKUP_TOOLS: ToolInfo[] = [
   {
     href: '/tools/document-finder',
     icon: ClipboardList,
@@ -19,14 +19,18 @@ export const TOOLS: ToolInfo[] = [
     href: '/tools/waste-fee',
     icon: Sofa,
     title: '대형폐기물 수수료 검색',
-    description: '우리 동네 선택 → 소파·매트리스 등 버리는 비용 검색 (전국 142개 지자체)',
+    description: '우리 동네 선택 → 소파·매트리스 등 버리는 비용 검색 (142개 시·군·구)',
   },
   {
     href: '/tools/trash-bag-price',
     icon: Trash2,
     title: '종량제봉투 가격 조회',
-    description: '우리 동네 종량제봉투 가격을 규격별로 확인 (전국 207개 지자체)',
+    description: '우리 동네 종량제봉투 가격을 규격별로 확인 (207개 시·군·구)',
   },
+];
+
+/** 금액을 계산하는 도구 */
+export const CALCULATORS: ToolInfo[] = [
   {
     href: '/tools/car-tax-calculator',
     icon: Car,
@@ -52,3 +56,6 @@ export const TOOLS: ToolInfo[] = [
     description: '입사일·퇴직일·3개월 임금 입력 → 상여금·연차수당 3/12 반영한 법정 퇴직금 계산',
   },
 ];
+
+/** 도구 전체 목록 — 홈에서 사용 */
+export const TOOLS: ToolInfo[] = [...LOOKUP_TOOLS, ...CALCULATORS];
