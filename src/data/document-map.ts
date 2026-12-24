@@ -4,10 +4,13 @@
  * 사용자가 상황(대출·이직·비자 등)을 고르면 필요한 서류 목록과
  * 서류별 발급 경로·수수료·주의사항을 보여주기 위한 정적 데이터입니다.
  *
- * 모든 정보는 src/data/articles/ 의 글에 명시된 내용만 사용했습니다.
- * 글에 없는 수수료·정보는 null 로 두었습니다(발명 금지 원칙).
- * basedOn / slug 는 근거가 되는 글의 slug 입니다.
+ * 정보는 src/data/articles/ 의 글, 법령, 정부24 민원 안내에서 확인한 내용만 씁니다.
+ * 확인하지 못한 수수료는 null 로 둡니다(화면에는 "기관 확인"으로 나옵니다).
+ * basedOn / slug 는 근거가 되는 글의 slug, basis 는 근거 법령·공식 안내입니다.
  */
+
+/** 이 파일 전체를 공식 자료와 마지막으로 대조한 때. 전체를 다시 대조했을 때만 바꿉니다. */
+export const DOCUMENT_MAP_CHECKED_AT = '2026년 12월 23~24일';
 
 /** 발급 경로 유형 */
 export type ChannelType = 'online' | 'app' | 'kiosk' | 'counter' | 'phone';
@@ -43,8 +46,22 @@ export interface SituationDocRef {
   slug: string;
   /** 이 상황에서 이 서류가 필요한 이유·주의점 */
   note?: string;
+  /**
+   * 이 용도로는 방문해서 받아야 할 때 적습니다. 온라인 가능 서류 수에서 빠집니다.
+   * - 'only': 이 용도로는 온라인 발급이 안 됨(온라인·앱 경로를 숨김)
+   * - 'submit': 온라인 발급본은 확인용이고 제출용은 창구에서 신청
+   */
+  visit?: 'only' | 'submit';
   /** 근거 글 slug 목록 */
   basedOn: string[];
+}
+
+/** 안내글이 없는 서류. 이름과 받는 곳만 알려 줍니다 */
+export interface OtherDocument {
+  name: string;
+  note: string;
+  /** 근거 법령이나 공식 안내 */
+  basis: { label: string; url: string };
 }
 
 /** 상황 안의 서브옵션 (선택 시 서류가 추가됨) */
@@ -53,6 +70,8 @@ export interface SituationOption {
   label: string;
   /** 이 옵션 선택 시 추가로 필요한 서류 */
   extraDocuments: SituationDocRef[];
+  /** 이 옵션 선택 시 함께 준비할, 안내글이 없는 서류 */
+  extraOthers?: OtherDocument[];
 }
 
 /** 서류가 아닌 절차·기한 등 상황 공통 안내 */
@@ -65,10 +84,14 @@ export interface Situation {
   id: string;
   label: string;
   description: string;
-  /** 서브옵션과 무관하게 공통으로 필요한 서류 */
+  /** 서브옵션과 무관하게 공통으로 필요한 서류. 비어 있으면 서브옵션을 골라야 결과가 나옵니다 */
   documents: SituationDocRef[];
+  /** 함께 준비할, 안내글이 없는 서류 */
+  others?: OtherDocument[];
   /** 서브옵션 — 선택에 따라 추가되는 서류 */
   options?: SituationOption[];
+  /** 서브옵션을 고르는 질문 (없으면 기본 문구) */
+  optionPrompt?: string;
   /** 서류 외 절차·기한 안내 */
   notes?: SituationNote[];
 }
@@ -227,8 +250,14 @@ export const documents: DocumentInfo[] = [
       {
         type: 'online',
         name: '세움터 (cloud.eais.go.kr)',
-        fee: null,
+        fee: '무료',
         note: '건축물 현황도(평면도 등)는 세움터에서 신청 — 소유자 등 자격 제한 있음',
+      },
+      {
+        type: 'counter',
+        name: '시·군·구청, 주민센터 창구',
+        fee: '발급 1건 500원',
+        note: '열람만 하면 300원. 지자체 조례로 더 낮은 곳도 있음',
       },
     ],
     validityNote: null,
@@ -248,13 +277,14 @@ export const documents: DocumentInfo[] = [
       {
         type: 'kiosk',
         name: '무인민원발급기',
-        fee: '소액 수수료',
+        fee: null,
+        note: '금액은 기기 화면에서 확인',
       },
       {
         type: 'counter',
         name: '시·군·구청, 주민센터 창구',
-        fee: '소액 수수료',
-        note: '지번이 불확실해 직원과 확인하며 뗄 때 유리',
+        fee: '1필지 500원',
+        note: '열람만 하면 300원. 지번이 불확실해 직원과 확인하며 뗄 때 유리',
       },
     ],
     validityNote: null,
@@ -286,7 +316,7 @@ export const documents: DocumentInfo[] = [
       {
         type: 'phone',
         name: '공단 고객센터 전화',
-        fee: null,
+        fee: '무료',
         note: '1577-1000 디지털ARS로 신청해 팩스로 수령. 상담사 발급은 만 65세 이상·등록 장애인만 가능',
       },
       {
@@ -298,7 +328,7 @@ export const documents: DocumentInfo[] = [
       {
         type: 'counter',
         name: '공단 지사 방문',
-        fee: null,
+        fee: '무료',
         note: '인증 수단이 없거나 이력 정정을 상담할 때. 만 14세 미만은 법정대리인이 방문해야 발급',
       },
     ],
@@ -320,19 +350,19 @@ export const documents: DocumentInfo[] = [
       {
         type: 'app',
         name: '건강보험25시 앱',
-        fee: null,
+        fee: '무료',
         note: '팩스로 보내거나 전자증명서로 낼 때',
       },
       {
         type: 'phone',
         name: '공단 고객센터 전화',
-        fee: null,
+        fee: '무료',
         note: '1577-1000 셀프발급으로 신청해 팩스로 수령 — 3개월·6개월·1년·이전 연도 전체 중 선택',
       },
       {
         type: 'online',
         name: '정부24 (gov.kr)',
-        fee: null,
+        fee: '무료',
         note: '출력하거나 전자문서지갑으로 발급. 제출처가 공단에서 발급한 서류를 따로 요구하는지 확인',
       },
       {
@@ -343,7 +373,7 @@ export const documents: DocumentInfo[] = [
       {
         type: 'counter',
         name: '공단 지사 방문',
-        fee: null,
+        fee: '무료',
         note: '인증 수단이 없거나 온라인 발급이 막혔을 때',
       },
     ],
@@ -364,19 +394,19 @@ export const documents: DocumentInfo[] = [
       {
         type: 'app',
         name: '손택스 앱',
-        fee: null,
+        fee: '무료',
         note: '전자문서 제출이 허용될 때, 종이 제출 기관에는 불편',
       },
       {
         type: 'kiosk',
         name: '무인발급기',
-        fee: null,
+        fee: '무료',
         note: '기기별로 국세 증명 지원 여부가 달라 방문 전 확인 필요',
       },
       {
         type: 'counter',
         name: '세무서 민원실',
-        fee: null,
+        fee: '무료',
         note: '신분증만으로 발급 — 발급 오류·소득 누락 상담을 겸할 때',
       },
     ],
@@ -403,13 +433,13 @@ export const documents: DocumentInfo[] = [
       {
         type: 'counter',
         name: '주민센터·구청 창구',
-        fee: null,
-        note: '지자체·서류 종류에 따라 수수료가 다를 수 있음',
+        fee: '지자체마다 다름',
+        note: '수수료를 지자체 조례로 정함',
       },
       {
         type: 'kiosk',
         name: '무인발급기',
-        fee: null,
+        fee: '지자체마다 다름',
         note: '지문 인증 필요(모바일 신분증을 받는 기기도 있음). 기기에 따라 지방세 증명 메뉴가 없는 경우도 있음',
       },
     ],
@@ -424,14 +454,14 @@ export const documents: DocumentInfo[] = [
     channels: [
       {
         type: 'online',
-        name: '국세: 홈택스 / 지방세: 위택스·정부24',
-        fee: null,
+        name: '국세: 홈택스·정부24 / 지방세: 위택스·정부24',
+        fee: '무료',
         note: '국세용과 지방세용은 완전히 별개 서류 — "국세 및 지방세 납세증명서" 요구 시 두 장 준비. 체납분 납부 직후에는 전산 반영 전이라 발급이 막힐 수 있음(홈택스 체납 납부는 3~4일 이상 걸리기도)',
       },
       {
         type: 'counter',
         name: '국세: 세무서 민원실 / 지방세: 시·군·구청, 주민센터',
-        fee: null,
+        fee: '무료',
         note: '납부 직후 전산 미반영 상태면 납부 영수증·이체확인증을 지참해 창구에서 즉시 발급 요청 가능',
       },
     ],
@@ -459,13 +489,13 @@ export const documents: DocumentInfo[] = [
       {
         type: 'counter',
         name: '경찰서 교통민원실',
-        fee: null,
+        fee: '무료',
         note: '신분증만으로 발급 — 온라인 인증이 안 되거나 프린터가 없을 때',
       },
       {
         type: 'kiosk',
         name: '무인민원발급기',
-        fee: null,
+        fee: '무료',
       },
     ],
     validityNote:
@@ -507,7 +537,13 @@ export const documents: DocumentInfo[] = [
         type: 'online',
         name: '4대사회보험 정보연계센터 (4insure.or.kr)',
         fee: null,
-        note: '지금 가입된 국민연금·건강보험·고용·산재보험을 한 장에 정리. 인터넷 발급은 확인용, 다른 기관 제출용은 공단 지사에 신청',
+        note: '지금 가입된 국민연금·건강보험·고용·산재보험을 한 장에 정리. 인터넷 발급은 확인용',
+      },
+      {
+        type: 'counter',
+        name: '국민연금공단·국민건강보험공단·근로복지공단 지사',
+        fee: null,
+        note: '다른 기관에 낼 제출용을 신청하는 곳',
       },
     ],
     validityNote: null,
@@ -550,6 +586,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'four-major-insurance-history',
+        visit: 'submit',
         note: '지금 4대보험에 가입돼 있는지 확인하는 자료(인터넷 발급은 확인용) — 은행마다 요구 서류명이 다르므로 안내받은 명칭 그대로 발급',
         basedOn: ['four-major-insurance-history'],
       },
@@ -568,6 +605,13 @@ export const situations: Situation[] = [
             slug: 'building-register',
             note: '위반건축물·근린생활시설 개조 물건은 전세대출이 막힐 수 있어 계약 전 확인',
             basedOn: ['building-register'],
+          },
+        ],
+        extraOthers: [
+          {
+            name: '임대차계약서와 계약금 영수증',
+            note: '예를 들어 청년전용 버팀목전세자금은 계약을 맺고 보증금의 5% 이상을 낸 사람만 신청할 수 있음',
+            basis: { label: '주택도시기금 청년전용 버팀목전세자금 안내', url: 'https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp' },
           },
         ],
       },
@@ -601,6 +645,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'four-major-insurance-history',
+        visit: 'submit',
         note: '지금 가입된 내역만 나옴 — 지난 직장 이력은 건강보험 자격득실확인서로 확인',
         basedOn: ['four-major-insurance-history'],
       },
@@ -608,6 +653,13 @@ export const situations: Situation[] = [
         slug: 'resident-registration-copy',
         note: '부양가족 확인 목적이면 세대원 전원 기재 + "상세" — 인사팀 제출 안내문의 옵션 조건 확인',
         basedOn: ['resident-registration-copy'],
+      },
+    ],
+    others: [
+      {
+        name: '경력증명서(사용증명서)',
+        note: '전 직장에 요청. 30일 이상 일했다면 퇴직하고 3년 안에 청구할 수 있고, 회사는 바로 내줘야 함',
+        basis: { label: '근로기준법 제39조·시행령 제19조', url: 'https://www.law.go.kr/법령/근로기준법' },
       },
     ],
     options: [
@@ -680,10 +732,11 @@ export const situations: Situation[] = [
     label: '임대차 계약 (전·월세)',
     description: '전·월세 계약 전 확인과 계약 진행에 필요한 서류',
     documents: [],
+    optionPrompt: '어느 쪽인가요? 하나를 골라 주세요',
     options: [
       {
         id: 'tenant',
-        label: '임차인 (계약 전 확인)',
+        label: '세입자(임차인) — 계약 전 확인',
         extraDocuments: [
           {
             slug: 'real-estate-registration-certificate',
@@ -700,16 +753,40 @@ export const situations: Situation[] = [
             note: '임대차 계약 시 가장 많이 제출하는 서류 중 하나',
             basedOn: ['resident-registration-copy'],
           },
+          {
+            slug: 'tax-payment-certificate-delay',
+            note: '집주인이 떼어 보여 주는 서류 — 계약할 때 국세·지방세 납세증명서를 제시하거나, 밀린 세금을 세입자가 열람하는 데 동의해야 함(주택임대차보호법 제3조의7)',
+            basedOn: ['tax-payment-certificate-delay'],
+          },
+        ],
+        extraOthers: [
+          {
+            name: '확정일자 부여현황',
+            note: '먼저 들어온 세입자의 보증금과 확정일자를 보는 자료. 계약할 때 집주인이 제시하거나, 세입자가 조회하는 데 동의해야 함',
+            basis: { label: '주택임대차보호법 제3조의7', url: 'https://www.law.go.kr/법령/주택임대차보호법' },
+          },
+          {
+            name: '전입세대확인서',
+            note: '그 집에 전입한 세대와 전입일을 확인. 집주인이나 계약을 맺은 당사자가 주민센터에 방문해 신청(열람 300원, 교부 400원). 계약 전이면 집주인에게 요청',
+            basis: { label: '주민등록법 제29조의2·정부24 안내', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000305' },
+          },
         ],
       },
       {
         id: 'landlord-proxy',
-        label: '임대인 대리 계약',
+        label: '집주인 대신 다른 사람이 계약할 때',
         extraDocuments: [
           {
             slug: 'seal-certificate',
             note: '대리인 계약이라면 임차인이 위임장·인감증명서를 요구하고 소유자 본인에게 직접 의사 확인하는 것이 정석',
             basedOn: ['real-estate-registration-certificate', 'seal-certificate'],
+          },
+        ],
+        extraOthers: [
+          {
+            name: '소유자가 쓴 위임장',
+            note: '부동산 주소, 소유자와 대리인의 이름, 맡긴 일의 내용, 날짜가 적혀 있고 도장이 인감증명서의 도장과 같은지 확인',
+            basis: { label: '찾기쉬운 생활법령정보 — 임대차계약의 당사자 확인', url: 'https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=629&csmfldClsfSeq=3&itrfldNo=2&itritmNo=2&itrrlNo=1' },
           },
         ],
       },
@@ -758,6 +835,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'four-major-insurance-history',
+        visit: 'submit',
         note: '지금 4대보험에 가입돼 있는지 확인',
         basedOn: ['four-major-insurance-history'],
       },
@@ -777,6 +855,18 @@ export const situations: Situation[] = [
         slug: 'land-register',
         note: '사망자 명의 토지 현황 파악, 세무 신고 면적 자료 첨부 — 소유자 변동 연혁으로 과거 소유 관계 확인 가능',
         basedOn: ['land-register'],
+      },
+    ],
+    others: [
+      {
+        name: '사망진단서 또는 시체검안서',
+        note: '병원에서 받아 사망신고 때 제출',
+        basis: { label: '가족관계의 등록 등에 관한 법률 제84조', url: 'https://www.law.go.kr/법령/가족관계의등록등에관한법률' },
+      },
+      {
+        name: '상속재산분할협의서와 상속인 전원의 인감증명서',
+        note: '상속인끼리 나누기로 정해 부동산을 상속등기할 때 제출. 인감증명서는 본인서명사실확인서로 대신할 수 있음',
+        basis: { label: '부동산등기규칙 제60조·제60조의2', url: 'https://www.law.go.kr/법령/부동산등기규칙' },
       },
     ],
     notes: [
@@ -805,6 +895,7 @@ export const situations: Situation[] = [
     documents: [
       {
         slug: 'seal-certificate',
+        visit: 'only',
         note: '매매일 때 파는 사람이 내는 서류 — 매수자 인적사항이 적힌 자동차 매도용이어야 하고 온라인 불가, 주민센터 방문 발급. 본인서명사실확인서로 대신할 수 있음. 매매업자 없이 직접 거래했고 파는 사람이 등록관청에 가서 양도 사실을 확인하면 내지 않아도 됨',
         basedOn: ['seal-certificate'],
       },
@@ -812,6 +903,23 @@ export const situations: Situation[] = [
         slug: 'resident-registration-abstract',
         note: '차량 등록·이전 때 주소(사용본거지) 확인용. 담당 공무원의 전산 확인에 동의하면 따로 내지 않음',
         basedOn: ['resident-registration-abstract'],
+      },
+    ],
+    others: [
+      {
+        name: '이전등록신청서',
+        note: '시·군·구청 차량등록 창구에서 작성. 이전등록 수수료 1,000원(사용본거지와 다른 시·도에서 신청하면 1,500원)',
+        basis: { label: '정부24 자동차 이전등록 안내', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=15000000370' },
+      },
+      {
+        name: '자동차양도증명서(증여라면 증여증서)',
+        note: '매매로 이전등록할 때 꼭 내는 서류. 개인끼리 거래할 때와 매매업자를 거칠 때 서식이 다름',
+        basis: { label: '자동차등록규칙 제33조', url: 'https://www.law.go.kr/법령/자동차등록규칙' },
+      },
+      {
+        name: '위임장과 맡긴 사람의 신분증 사본',
+        note: '다른 사람이 대신 신청할 때만',
+        basis: { label: '자동차등록규칙 제33조', url: 'https://www.law.go.kr/법령/자동차등록규칙' },
       },
     ],
     notes: [
@@ -843,6 +951,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'seal-certificate',
+        visit: 'only',
         note: '매도인이 인감증명서를 낸다면 매수자 인적사항이 적힌 부동산 매도용 — 온라인 불가, 방문 발급. 본인서명사실확인서로 대신할 수 있으니 법무사에게 필요한 서류를 확인',
         basedOn: ['seal-certificate'],
       },
@@ -850,6 +959,23 @@ export const situations: Situation[] = [
         slug: 'tax-payment-certificate-delay',
         note: '부동산 잔금에서 국세·지방세 납세증명서 두 장을 요구하는 경우가 많음 — 유효기간 30일이므로 잔금일에서 역산해 제출 직전 2~3일 안쪽 발급',
         basedOn: ['tax-payment-certificate-delay'],
+      },
+      {
+        slug: 'resident-registration-abstract',
+        note: '소유권이전등기 때 파는 사람과 사는 사람의 주소를 증명하는 서류 — 발행일부터 3개월 이내여야 함(부동산등기규칙 제46조·제62조)',
+        basedOn: ['resident-registration-abstract'],
+      },
+    ],
+    others: [
+      {
+        name: '매매계약서와 부동산거래 신고필증',
+        note: '소유권이전등기 신청 때 함께 냄',
+        basis: { label: '부동산등기규칙 제46조·제124조', url: 'https://www.law.go.kr/법령/부동산등기규칙' },
+      },
+      {
+        name: '파는 사람의 등기필정보(등기권리증)',
+        note: '잃어버렸다면 파는 사람이 등기소에 나가 본인 확인을 받는 등 다른 절차가 필요',
+        basis: { label: '부동산등기법 제50조·제51조', url: 'https://www.law.go.kr/법령/부동산등기법' },
       },
     ],
   },
@@ -865,6 +991,7 @@ export const situations: Situation[] = [
       },
       {
         slug: 'seal-certificate',
+        visit: 'only',
         note: '법원 제출용은 온라인 발급 불가 — 주민센터 방문 발급',
         basedOn: ['seal-certificate'],
       },

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumb from '@/components/ui/Breadcrumb';
 import DocumentFinder from './DocumentFinder';
-import { documents, situations } from '@/data/document-map';
+import { DOCUMENT_MAP_CHECKED_AT, documents, situations } from '@/data/document-map';
 
 export const metadata: Metadata = {
   title: '민원서류 진단기 — 상황별 필요 서류 찾기',
@@ -22,9 +22,9 @@ export default function DocumentFinderPage() {
           <p className="text-secondary text-[14px] leading-[1.8]">
             서류 준비에서 가장 어려운 건 발급이 아니라 &ldquo;뭘 떼야 하는지&rdquo;를 아는
             일입니다. 상황을 고르면 필요한 서류 목록과 각 서류의 발급 경로·수수료·유효기간
-            함정을 한 화면에 모아 보여드립니다. 현재 {situations.length}개 상황 ×{' '}
-            {documents.length}종 서류를 다루며, 모든 정보는 애스크집이 공식 출처로 검증한
-            안내글에 근거합니다.
+            주의점을 한 화면에 모아 보여 줍니다. {situations.length}개 상황과 서류{' '}
+            {documents.length}종을 다루며, 내용은 {DOCUMENT_MAP_CHECKED_AT}에 법령과
+            공공기관 안내에 대조했습니다.
           </p>
         </div>
 
