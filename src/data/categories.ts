@@ -23,7 +23,7 @@ const categoryDefinitions = [
     slug: 'tax-payment',
     name: '세금·납부',
     description:
-      '자동차세, 재산세, 홈택스 지급명세서 등 세금 관련 정보를 확인하고 납부하는 방법을 안내합니다.',
+      '자동차세, 재산세, 취득세, 연말정산처럼 자주 내거나 신고하는 세금과 관련 증명서 발급 방법을 안내합니다.',
     icon: 'receipt',
     tags: ['자동차세', '재산세', '홈택스'],
   },
@@ -31,9 +31,9 @@ const categoryDefinitions = [
     slug: 'living-support',
     name: '생활지원금',
     description:
-      '청년월세지원, 근로장려금 등 정부 지원금 신청 조건과 방법을 정리합니다.',
+      '근로장려금, 실업급여, 기초연금, 에너지바우처 등 정부 지원금의 신청 조건과 방법을 정리합니다.',
     icon: 'hand-coins',
-    tags: ['청년지원', '장려금', '복지급여'],
+    tags: ['장려금', '실업급여', '기초연금'],
   },
   {
     slug: 'inquiry-service',

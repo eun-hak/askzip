@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Breadcrumb from '@/components/ui/Breadcrumb';
-import { POLICY_DATE, SITE_EMAIL, SITE_NAME, SITE_DISCLAIMER } from '@/lib/site';
+import { PAGE_DATES, SITE_DISCLAIMER, SITE_EMAIL, SITE_NAME, koreanDate } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: '개인정보처리방침',
@@ -18,7 +18,10 @@ export default function PrivacyPage() {
 
         <div className="flex flex-col gap-1">
           <h1 className="text-primary text-[24px] font-bold">개인정보처리방침</h1>
-          <p className="text-muted text-[12px]">시행일: {POLICY_DATE} · 최종 수정: {POLICY_DATE}</p>
+          <p className="text-muted text-[12px]">
+            시행일: {koreanDate(PAGE_DATES.privacy.effective)} · 최종 수정:{' '}
+            {koreanDate(PAGE_DATES.privacy.modified)}
+          </p>
         </div>
 
         {/* 1. 개인정보 수집 여부 */}
@@ -44,7 +47,7 @@ export default function PrivacyPage() {
           <h2 className="text-primary text-[17px] font-semibold">2. 쿠키 및 광고에 관한 안내</h2>
 
           <p className="text-secondary text-[14px] leading-[1.8]">
-            본 사이트는 서비스 이용 통계 분석과 광고 제공을 위해 쿠키를 사용할 수 있습니다. 쿠키는
+            본 사이트는 서비스 이용 통계 분석과 광고 제공을 위해 쿠키를 사용합니다. 쿠키는
             이용자의 브라우저에 저장되는 작은 정보 파일이며, 방문 기록 분석, 서비스 개선, 맞춤형 광고
             제공 등에 활용될 수 있습니다. 쿠키는 개인을 직접 식별하는 정보를 포함하지 않습니다.
           </p>
@@ -61,7 +64,6 @@ export default function PrivacyPage() {
             <ul className="flex flex-col gap-2 pl-1">
               {[
                 'Google 및 서드파티 광고 사업자가 쿠키를 사용하여 이전 방문 기록을 바탕으로 광고를 게재할 수 있습니다.',
-                'Google AdSense는 DoubleClick DART 쿠키를 사용하여 본 사이트 및 다른 사이트 방문 기록에 기반한 광고를 표시할 수 있습니다.',
                 '이 쿠키는 중복 광고 방지, 클릭 사기 감지, 관심사에 맞는 맞춤형 광고 제공 등에 활용될 수 있습니다.',
               ].map((text, i) => (
                 <li key={i} className="text-info-text text-[13px] leading-[1.7] flex gap-2">
@@ -94,7 +96,7 @@ export default function PrivacyPage() {
                 href: 'https://policies.google.com/privacy',
               },
               {
-                label: 'NAI 광고 쿠키 거부 (aboutads.info)',
+                label: '제3자 광고 사업자의 맞춤 광고 거부 — DAA (aboutads.info)',
                 href: 'https://www.aboutads.info',
               },
             ].map((link) => (
@@ -117,7 +119,7 @@ export default function PrivacyPage() {
         <section className="flex flex-col gap-3">
           <h2 className="text-primary text-[17px] font-semibold">3. Google Analytics (방문 통계)</h2>
           <p className="text-secondary text-[14px] leading-[1.8]">
-            이 사이트는 방문자 행동 분석 및 서비스 개선을 위해 Google Analytics를 사용할 수 있습니다.
+            이 사이트는 방문자 행동 분석 및 서비스 개선을 위해 Google Analytics를 사용합니다.
             Google Analytics는 쿠키를 통해 익명으로 데이터를 수집하며, 수집된 데이터는 Google의 서버에
             저장됩니다. Google Analytics의 데이터 처리 방식에 대한 자세한 내용은{' '}
             <a

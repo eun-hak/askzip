@@ -5,9 +5,9 @@ import { articles, getLatestArticles } from '@/data/articles';
 import CategoryCard from '@/components/cards/CategoryCard';
 import ArticleCard from '@/components/cards/ArticleCard';
 import SearchBar from '@/components/ui/SearchBar';
-import { TOOLS } from '@/lib/tools-list';
-import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site';
-import { BadgeCheck, Camera, Calculator, FileCheck } from 'lucide-react';
+import { CALCULATORS, LOOKUP_TOOLS, TOOLS } from '@/lib/tools-list';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '@/lib/site';
+import { BadgeCheck, Calculator, Database, FileCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: SITE_TITLE,
@@ -28,9 +28,9 @@ export default function HomePage() {
 
   const trustItems = [
     { icon: FileCheck, text: `안내 가이드 ${guideCount}편` },
-    { icon: Calculator, text: `계산기 ${TOOLS.length}종` },
-    { icon: Camera, text: '실제 발급 화면 캡처' },
-    { icon: BadgeCheck, text: '공식 출처·확인일 표기' },
+    { icon: Calculator, text: `계산기 ${CALCULATORS.length}종·찾기 도구 ${LOOKUP_TOOLS.length}종` },
+    { icon: Database, text: '지역별 요금 공공데이터 집계' },
+    { icon: BadgeCheck, text: '글마다 공식 자료 링크' },
   ];
 
   return (
@@ -44,9 +44,9 @@ export default function HomePage() {
               <br className="hidden sm:block" /> 생활 행정을 한곳에서
             </h1>
             <p className="text-secondary text-[14px] md:text-[15px] leading-[1.7] max-w-[620px]">
-              주민등록등본·가족관계증명서 발급, 자동차세·재산세 납부, 근로장려금·실업급여 신청 —
-              {SITE_NAME}은 공공기관 공식 안내를 기준으로 절차를 확인하고, 실제로 막히는 지점과
-              선택 기준까지 함께 정리하는 생활 행정 가이드입니다.
+              주민등록등본·가족관계증명서 발급, 자동차세·재산세 납부, 근로장려금·실업급여 신청 —{' '}
+              {SITE_NAME}은 공공기관 공식 안내를 기준으로 절차를 정리하고, 자주 막히는 상황과 선택
+              기준까지 함께 적는 생활 행정 가이드입니다.
             </p>
           </div>
           <div className="max-w-[520px] w-full">
@@ -67,7 +67,7 @@ export default function HomePage() {
       <section className="max-w-[1440px] mx-auto px-6 md:px-[120px] py-9">
         <div className="flex items-baseline justify-between mb-5">
           <h2 className="text-secondary text-[15px] font-semibold">
-            바로 계산해 보기
+            계산기와 찾기 도구
           </h2>
           <Link href="/tools" className="text-accent text-[13px] hover:underline">
             전체 보기 →
@@ -114,24 +114,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 운영자·검증 방식 배너 */}
+      {/* 글을 만드는 방법 안내 배너 */}
       <section className="max-w-[1440px] mx-auto px-6 md:px-[120px] py-9 border-t border-border-light">
         <div className="bg-info-bg border border-info-border rounded-xl p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex flex-col gap-2">
             <p className="text-info-text font-semibold text-[16px]">
-              {AUTHOR_NAME}가 직접 확인하고 씁니다
+              공식 자료와 대조해 정리합니다
             </p>
             <p className="text-secondary text-[14px] leading-[1.65] max-w-[560px]">
-              모든 안내글은 공공기관 공식 자료를 기준으로 작성하고, 직접 발급·신청하며 확인한
-              화면 캡처와 실제로 막힌 지점을 함께 담습니다. 잘못된 정보를 발견하면 제보를 받아
-              바로 고칩니다.
+              안내글은 인공지능으로 초안을 정리하고 법령과 공공기관 공식 자료에 대조합니다. 글마다
+              공식 자료 링크를 답니다. 틀린 내용을 알려 주시면 확인한 뒤 고칩니다.
             </p>
           </div>
           <a
             href="/about"
             className="shrink-0 px-5 py-2.5 bg-accent text-white text-[14px] font-medium rounded-lg hover:bg-accent-text transition-colors whitespace-nowrap"
           >
-            운영자 소개 보기
+            글을 만드는 방법 보기
           </a>
         </div>
       </section>

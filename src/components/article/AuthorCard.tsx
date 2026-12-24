@@ -14,12 +14,11 @@ export default function AuthorCard() {
           {AUTHOR_NAME} <span className="text-muted text-[12px] font-normal">· 애스크집 운영자</span>
         </p>
         <p className="text-secondary text-[13px] leading-[1.7]">
-          민원서류·세금·지원금 절차를 직접 확인하고 정리합니다. 공공기관 공식 안내를 기준으로
-          쓰되, 실제로 진행하며 막힌 지점과 화면 캡처를 함께 담는 것을 원칙으로 합니다. 글과
-          달라진 제도를 발견하시면 알려주세요 — 확인 후 바로 고칩니다.
+          민원서류·세금·지원금 안내를 인공지능으로 정리하고 법령과 공공기관 공식 자료에
+          대조합니다. 글과 달라진 제도를 발견하시면 알려 주세요. 확인한 뒤 고치겠습니다.
         </p>
         <Link href="/about" className="text-accent text-[13px] hover:underline w-fit">
-          운영자 소개와 콘텐츠 검증 방식 보기 →
+          운영자 소개와 글을 만드는 방법 보기 →
         </Link>
       </div>
     </div>
