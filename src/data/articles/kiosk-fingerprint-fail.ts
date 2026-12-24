@@ -9,6 +9,7 @@ export const kioskFingerprintFail: Article = {
   tags: ['무인발급기', '지문인증', '주민등록증'],
   publishedAt: '2026-08-20',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 5,
   toc: [
     { id: 'why', title: '무인발급기는 어떤 지문과 대조할까' },

@@ -20,6 +20,7 @@ export const realEstateRegistrationCertificate: Article = {
   tags: ['등기부등본', '인터넷등기소', '부동산'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 7,
   toc: [
     { id: 'what', title: '등기부등본이란?' },

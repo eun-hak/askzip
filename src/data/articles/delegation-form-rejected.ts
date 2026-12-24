@@ -9,6 +9,7 @@ export const delegationFormRejected: Article = {
   tags: ['위임장', '대리발급', '주민센터'],
   publishedAt: '2026-08-23',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'why', title: '위임장이 반려되는 대표 사유' },

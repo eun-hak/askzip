@@ -8,6 +8,7 @@ const article: Article = {
   tags: ['근로장려금', '홈택스', '복지급여'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 9,
   toc: [
     { id: 'what', title: '근로장려금이란?' },

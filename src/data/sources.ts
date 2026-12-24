@@ -54,6 +54,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'driving-record-certificate': [
     { label: '도로교통공단 안전운전통합민원 (safedriving.or.kr)', url: 'https://www.safedriving.or.kr' },
+    { label: '정부24 운전경력증명서 발급 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13200000049' },
   ],
   'immigration-fact-certificate': [
     { label: '정부24 출입국에 관한 사실증명 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000024' },
@@ -95,6 +96,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'property-tax-payment': [
     { label: '위택스 재산세 납부 (wetax.go.kr)', url: 'https://www.wetax.go.kr' },
+    { label: '국가법령정보센터 지방세법 제115조 재산세 납기 (law.go.kr)', url: 'https://www.law.go.kr/법령/지방세법/제115조' },
   ],
   'income-amount-certificate': [
     { label: '국세청 홈택스 소득금액증명 발급 (hometax.go.kr)', url: 'https://www.hometax.go.kr' },
@@ -111,10 +113,13 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'local-tax-certificate': [
     { label: '위택스 지방세 세목별 과세증명서 발급 (wetax.go.kr)', url: 'https://www.wetax.go.kr' },
+    { label: '정부24 지방세 세목별 과세증명서 발급 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000084' },
   ],
   'tax-payment-certificate-delay': [
     { label: '홈택스 납세증명서 발급 (hometax.go.kr)', url: 'https://www.hometax.go.kr' },
     { label: '위택스 납세증명서 발급 (wetax.go.kr)', url: 'https://www.wetax.go.kr' },
+    { label: '정부24 납세증명서(국세) 발급 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12100000011' },
+    { label: '정부24 지방세 납세증명서 발급 (gov.kr)', url: 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000056' },
     { label: '국가법령정보센터 국세징수법 시행령 제96조 (law.go.kr)', url: 'https://www.law.go.kr/법령/국세징수법시행령/제96조' },
   ],
   'income-certificate-not-available': [
@@ -186,6 +191,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   // ── 조회서비스 ──────────────────────────────────────────────────
   'telecom-unrefunded-fee': [
     { label: '통신요금 정보포털 스마트초이스 (smartchoice.or.kr)', url: 'https://www.smartchoice.or.kr' },
+    { label: '스마트초이스 통신 미환급액 조회 안내 (smartchoice.or.kr)', url: 'https://www.smartchoice.or.kr/smc/service/refund.do' },
   ],
   'four-major-insurance-history': [
     { label: '4대사회보험 정보연계센터 (4insure.or.kr)', url: 'https://www.4insure.or.kr' },
@@ -205,6 +211,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'car-inspection-check': [
     { label: '한국교통안전공단 자동차검사 안내 (kotsa.or.kr)', url: 'https://www.kotsa.or.kr' },
+    { label: '국가법령정보센터 자동차관리법 시행규칙 제77조 검사 기간 (law.go.kr)', url: 'https://www.law.go.kr/법령/자동차관리법시행규칙/제77조' },
   ],
   'iros-search-fail': [
     { label: '대법원 인터넷등기소 (iros.go.kr)', url: 'https://www.iros.go.kr' },
@@ -290,6 +297,7 @@ export const articleSources: Record<string, ArticleSource[]> = {
   ],
   'auto-debit-still-charged': [
     { label: '계좌정보통합관리서비스 페이인포 (payinfo.or.kr)', url: 'https://www.payinfo.or.kr' },
+    { label: '페이인포 이용안내 — 계좌·자동이체 통합관리 (payinfo.or.kr)', url: 'https://www.payinfo.or.kr/guide/useguideAcntcb.do?menu=4' },
     { label: '금융감독원 (fss.or.kr)', url: 'https://www.fss.or.kr' },
   ],
   'car-transfer-seller-proxy': [

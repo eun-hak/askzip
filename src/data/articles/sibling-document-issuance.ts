@@ -9,6 +9,7 @@ export const siblingDocumentIssuance: Article = {
   tags: ['가족관계증명서', '주민등록등본', '위임장'],
   publishedAt: '2026-08-25',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 5,
   toc: [
     { id: 'why', title: '온라인 발급이 막히는 이유' },

@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['소득금액증명원', '홈택스', '소득증빙'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'what', title: '소득금액증명원이란?' },

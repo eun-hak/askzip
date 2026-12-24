@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['건강보험료', '납부확인서', '민원서류'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 5,
   toc: [
     { id: 'what', title: '납부확인서가 필요한 경우' },

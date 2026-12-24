@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['자녀장려금', '홈택스', '복지급여'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'what', title: '자녀장려금이란?' },

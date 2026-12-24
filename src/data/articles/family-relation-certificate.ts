@@ -9,6 +9,7 @@ export const familyRelationCertificate: Article = {
   tags: ['가족관계증명서', '대법원', '민원서류'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 7,
   toc: [
     { id: 'what', title: '가족관계증명서란?' },

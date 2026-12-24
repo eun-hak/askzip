@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['안심상속', '사망신고', '상속'],
   publishedAt: '2026-08-28',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'order', title: '사망신고가 모든 정리의 출발점' },

@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['국가장학금', '한국장학재단', '등록금'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 9,
   toc: [
     { id: 'what', title: '국가장학금이란?' },

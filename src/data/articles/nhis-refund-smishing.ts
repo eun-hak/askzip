@@ -9,6 +9,7 @@ export const nhisRefundSmishing: Article = {
   tags: ['건강보험공단', '환급금', '스미싱'],
   publishedAt: '2026-08-21',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 5,
   toc: [
     { id: 'real', title: '진짜 환급금 안내는 어떻게 올까' },

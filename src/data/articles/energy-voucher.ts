@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['에너지바우처', '냉난방비', '복지급여'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 5,
   toc: [
     { id: 'what', title: '에너지바우처란?' },

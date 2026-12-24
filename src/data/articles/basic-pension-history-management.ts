@@ -9,6 +9,7 @@ export const basicPensionHistoryManagement: Article = {
   tags: ['기초연금', '수급희망 이력관리', '간주신청'],
   publishedAt: '2026-08-26',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'what', title: '수급희망 이력관리제란?' },

@@ -9,6 +9,7 @@ const article: Article = {
   tags: ['기초연금', '노령연금', '복지급여'],
   publishedAt: '2026-06-16',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 8,
   toc: [
     { id: 'what', title: '기초연금이란?' },

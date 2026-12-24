@@ -9,6 +9,7 @@ export const unemploymentPensionCredit: Article = {
   tags: ['실업크레딧', '국민연금', '구직급여'],
   publishedAt: '2026-09-10',
   updatedAt: '2026-12-23',
+  checkedAt: '2026-12-23',
   readingTime: 6,
   toc: [
     { id: 'what', title: '실업크레딧이 메우는 공백' },
