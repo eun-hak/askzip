@@ -31,7 +31,7 @@ export const TOOLS: ToolInfo[] = [
     href: '/tools/car-tax-calculator',
     icon: Car,
     title: '자동차세 연납 계산기',
-    description: '배기량·차령·신청 시기 입력 → 연세액과 연납 공제액 계산 (차령 경감·교육세 반영)',
+    description: '배기량·처음 등록한 시기 선택 → 연세액과 연납 공제액 계산 (차령 경감·교육세 반영)',
   },
   {
     href: '/tools/eitc-calculator',
@@ -43,7 +43,7 @@ export const TOOLS: ToolInfo[] = [
     href: '/tools/insurance-calculator',
     icon: ShieldCheck,
     title: '4대보험 계산기',
-    description: '월급 입력 → 2026년 요율(국민연금 9.5% 인상 반영) 기준 공제액 계산',
+    description: '월급 입력 → 2026년·2027년 요율을 골라 매달 떼는 금액 계산',
   },
   {
     href: '/tools/severance-calculator',

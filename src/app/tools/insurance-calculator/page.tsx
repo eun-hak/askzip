@@ -1,14 +1,31 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumb from '@/components/ui/Breadcrumb';
+import ArticleTable from '@/components/article/ArticleTable';
+import { formatRate, INSURANCE_PERIODS, todayInSeoul } from '@/lib/calculators';
 import InsuranceCalculator from './InsuranceCalculator';
 
 export const metadata: Metadata = {
-  title: '4대보험 계산기 (2026년 요율)',
+  title: '4대보험 계산기 (2026년·2027년 요율)',
   description:
-    '월급을 입력하면 2026년 요율 기준 국민연금(9.5% 인상 반영)·건강보험·장기요양·고용보험 근로자 부담분을 계산합니다.',
+    '월급을 입력하면 국민연금·건강보험·장기요양·고용보험 근로자 부담분을 계산합니다. 2026년 요율과 2027년 요율(국민연금 근로자 부담 5%, 장기요양 13.90%)을 골라 비교할 수 있습니다.',
   alternates: { canonical: '/tools/insurance-calculator' },
 };
+
+/** 설명 표도 계산에 쓰는 요율 표에서 읽는다. 앞에서부터 오래된 순서로 두 시기를 보여 준다. */
+const shownPeriods = INSURANCE_PERIODS.slice(0, 2).reverse();
+
+const rateRows: string[][] = [
+  ['국민연금', ...shownPeriods.map((p) => formatRate(p.pension))],
+  ['건강보험', ...shownPeriods.map((p) => formatRate(p.health))],
+  ['장기요양', ...shownPeriods.map((p) => formatRate(p.longTermCare))],
+  [
+    '고용보험',
+    ...shownPeriods.map((p) => formatRate(p.employment) + (p.pendingNote ? ' (예정)' : '')),
+  ],
+  ['연금 하한', ...shownPeriods.map((p) => `${p.pensionMinBase / 10_000}만원`)],
+  ['연금 상한', ...shownPeriods.map((p) => `${p.pensionMaxBase / 10_000}만원`)],
+];
 
 export default function InsuranceCalculatorPage() {
   return (
@@ -19,23 +36,25 @@ export default function InsuranceCalculatorPage() {
         <div className="flex flex-col gap-2">
           <h1 className="text-primary text-[24px] font-bold">4대보험 계산기</h1>
           <p className="text-secondary text-[14px] leading-[1.8]">
-            세전 월급을 입력하면 매달 급여에서 공제되는 4대보험 근로자 부담분을 계산합니다. 2026년은
-            연금개혁으로 국민연금 보험료율이 28년 만에 처음 인상(9% → 9.5%)된 해라, 작년과 같은
-            월급이어도 공제액이 달라집니다.
+            세전 월급을 입력하면 매달 급여에서 공제되는 4대보험 근로자 부담분을 계산합니다. 회사
+            몫까지 더한 국민연금 보험료율이 2026년 9.5%, 2027년 10%로 해마다 0.5%p씩 올라 2033년
+            13%가 되므로, 같은 월급이어도 1월부터 공제액이 달라집니다. 어느 때 월급인지 고른 뒤
+            계산하세요.
           </p>
         </div>
 
-        <InsuranceCalculator />
+        <InsuranceCalculator initialDate={todayInSeoul()} />
 
-        <div className="bg-surface border border-site-border rounded-lg px-4 py-3 flex flex-col gap-1.5">
-          <p className="text-secondary text-[13px] font-semibold">계산 기준 (2026년 요율, 근로자 부담분)</p>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-secondary text-[15px] font-semibold">계산 기준 (근로자 부담분)</h2>
+          <ArticleTable headers={['구분', ...shownPeriods.map((p) => p.label)]} rows={rateRows} />
           <ul className="flex flex-col gap-1">
             {[
-              '국민연금: 총 9.5% 중 근로자 4.75% — 2026년부터 매년 0.5%p씩 2033년 13%까지 단계 인상',
-              '건강보험: 총 7.19% 중 근로자 3.595%',
-              '장기요양보험: 건강보험료의 13.14%',
-              '고용보험(실업급여): 근로자 0.9% — 산재보험은 전액 사업주 부담',
-              '국민연금 기준소득월액 상한 637만원·하한 40만원 (매년 7월 조정)',
+              '국민연금·건강보험은 회사가 같은 금액을 따로 냅니다. 산재보험은 전액 회사가 부담합니다.',
+              '식대(월 20만원까지) 같은 비과세 근로소득에는 보험료를 매기지 않습니다. 월급에서 빼고 입력해야 공제액이 맞습니다.',
+              '장기요양보험료는 월급이 아니라 건강보험료에 표의 비율을 곱해 계산합니다.',
+              '연금 하한·상한은 국민연금 보험료를 매기는 월 소득의 범위입니다. 해마다 7월에 바뀌므로 2027년 7월부터는 새로 고시되는 금액이 적용됩니다.',
+              '2027년 고용보험 요율은 2026년 9월에 입법예고된 안입니다. 2026년 12월 23일 현재 공포되지 않았으므로 1월 급여명세서로 확인하세요.',
             ].map((t, i) => (
               <li key={i} className="text-muted text-[12px] leading-[1.7]">
                 · {t}

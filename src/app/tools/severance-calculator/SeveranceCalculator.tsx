@@ -2,13 +2,18 @@
 
 import { useState } from 'react';
 import { calcSeverance, formatKrw } from '@/lib/calculators';
+import { useToday } from '@/lib/use-today';
 
-export default function SeveranceCalculator() {
+export default function SeveranceCalculator({ initialDate }: { initialDate: string }) {
+  const today = useToday(initialDate);
   const [joinDate, setJoinDate] = useState('2024-01-02');
-  const [leaveDate, setLeaveDate] = useState('2026-08-01');
+  const [leaveDateInput, setLeaveDate] = useState<string | null>(null);
   const [wages, setWages] = useState('9000000');
   const [bonus, setBonus] = useState('');
   const [leavePay, setLeavePay] = useState('');
+
+  // 고르기 전에는 오늘 퇴직하는 것으로 계산한다.
+  const leaveDate = leaveDateInput ?? today;
 
   const num = (v: string) => Number(v.replace(/[^0-9]/g, '')) || 0;
   const result = calcSeverance({
@@ -110,7 +115,8 @@ export default function SeveranceCalculator() {
       )}
 
       <p className="text-muted text-[12px] leading-[1.7]">
-        세전 기준 참고용 추정치입니다. 평균임금이 통상임금보다 낮으면 통상임금으로 계산하는 규정,
+        세전 기준 참고용 추정치입니다. 4주를 평균해 일주일에 15시간 미만으로 일하기로 정한 근로자는
+        법정 퇴직금 대상이 아닙니다. 평균임금이 통상임금보다 낮으면 통상임금으로 계산하는 규정,
         퇴직소득세 공제, DC형 퇴직연금 가입 여부에 따라 실수령액은 달라질 수 있습니다. 정확한
         금액은 고용노동부 퇴직금 계산기와 회사 급여 담당자를 통해 확인하세요.
       </p>

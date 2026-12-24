@@ -67,7 +67,7 @@ export default function HomePage() {
       <section className="max-w-[1440px] mx-auto px-6 md:px-[120px] py-9">
         <div className="flex items-baseline justify-between mb-5">
           <h2 className="text-secondary text-[15px] font-semibold">
-            바로 계산해 보기 <span className="text-muted font-normal">— 2026년 기준 요율</span>
+            바로 계산해 보기
           </h2>
           <Link href="/tools" className="text-accent text-[13px] hover:underline">
             전체 보기 →
